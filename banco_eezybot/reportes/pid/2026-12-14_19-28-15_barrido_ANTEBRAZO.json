@@ -1,0 +1,43 @@
+{
+  "articulacion": "ANTEBRAZO",
+  "simulado": false,
+  "puntos": [
+    {
+      "grados": 120,
+      "mv": 597.8,
+      "dispersion": 3
+    },
+    {
+      "grados": 130,
+      "mv": 596.8,
+      "dispersion": 4
+    },
+    {
+      "grados": 140,
+      "mv": 595.8,
+      "dispersion": 10
+    },
+    {
+      "grados": 150,
+      "mv": 598.0,
+      "dispersion": 2
+    },
+    {
+      "grados": 160,
+      "mv": 598.0,
+      "dispersion": 2
+    },
+    {
+      "grados": 170,
+      "mv": 595.0,
+      "dispersion": 10
+    },
+    {
+      "grados": 180,
+      "mv": 598.0,
+      "dispersion": 0
+    }
+  ],
+  "recta": null,
+  "calibracion": null
+}

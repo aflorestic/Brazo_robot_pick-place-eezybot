@@ -1,0 +1,3 @@
+error max (grados) = 1.4152
+error p95 (grados) = 1.1648
+duracion (s) = 22.8

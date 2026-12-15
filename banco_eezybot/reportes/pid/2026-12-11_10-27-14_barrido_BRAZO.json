@@ -1,0 +1,69 @@
+{
+  "articulacion": "BRAZO",
+  "simulado": false,
+  "puntos": [
+    {
+      "grados": 90,
+      "mv": 1446.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 100,
+      "mv": 1547.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 110,
+      "mv": 1670.6,
+      "dispersion": 1
+    },
+    {
+      "grados": 120,
+      "mv": 1817.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 130,
+      "mv": 1943.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 140,
+      "mv": 2073.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 150,
+      "mv": 2214.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 160,
+      "mv": 2338.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 170,
+      "mv": 2474.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 180,
+      "mv": 2606.8,
+      "dispersion": 1
+    }
+  ],
+  "recta": {
+    "mv_por_grado": 13.087,
+    "mv_en_0": 246.1,
+    "r2": 0.99937,
+    "residuo_max_grados": 1.68,
+    "puntos": 10
+  },
+  "calibracion": [
+    1424,
+    90,
+    2602,
+    180
+  ]
+}

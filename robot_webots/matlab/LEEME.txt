@@ -1,0 +1,36 @@
+MODELO CINEMATICO DEL EEZYbotARM EN MATLAB
+==========================================
+Proyecto de Unidad I - Manipulador de 4 GDL. Funciona en MATLAB (R2016b o posterior) y en
+GNU Octave. No necesita toolboxes. La Symbolic Math Toolbox es opcional: si esta, se muestra
+ademas la matriz 0T4 simbolica.
+
+COMO USARLO
+  1. Abrir MATLAB y entrar en esta carpeta (robot_webots/matlab).
+  2. >> main_eezybot     ejecuta todo el analisis, imprime los resultados y guarda las figuras
+                          en la carpeta "figuras"
+  3. >> prueba_final     desafio del docente: pide una posicion [x y z] en mm, dice si es
+                          alcanzable, calcula la cinematica inversa, comprueba los limites,
+                          genera una trayectoria quintica y la anima
+                          (sin preguntar:  >> objetivo = [150 60 90]; prueba_final)
+
+ARCHIVOS
+  eezy_parametros.m       geometria (d1, L1, L2, a4, phi4, d4), limites articulares y puntos del mecanismo
+  eezy_grubler.m          grados de libertad del sistema completo (Grubler-Kutzbach) y comprobacion numerica
+  eezy_dh.m               tabla Denavit-Hartenberg [theta d a alpha]
+  eezy_matriz_dh.m        matriz homogenea DH de un eslabon
+  eezy_directa.m          cinematica directa: 0T4, matrices intermedias y posicion del TCP
+  eezy_directa_cerrada.m  misma posicion con la formula cerrada (comprobacion)
+  eezy_inversa.m          cinematica inversa geometrica (codo arriba) + motivo si no alcanza
+  eezy_limites.m          comprobacion de limites articulares
+  eezy_jacobiano.m        Jacobiano analitico 3x3, determinante y manipulabilidad
+  eezy_perfil.m           perfiles de tiempo: cubica, quintica y trapezoidal
+  eezy_trayectoria.m      trayectoria articular por puntos (inicial -> intermedios -> objetivo -> final)
+  eezy_dibujar.m          dibujo 3D del brazo (y animacion)
+  main_eezybot.m          script principal (secciones 0 a 8); guarda figuras y figuras/resultados.txt
+  prueba_final.m          prueba de una posicion objetivo arbitraria
+
+CONVENCIONES
+  Unidades internas: metros y radianes. Entrada y salida de prueba_final: milimetros y grados.
+  q1 = giro de la base, q2 = angulo del brazo principal respecto a la horizontal,
+  q3 = angulo del brazo horizontal respecto al principal (beta = q2 + q3).
+  Mismos valores que analisis/modelo.py (Python) y que el controlador de Webots.

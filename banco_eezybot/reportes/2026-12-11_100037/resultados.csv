@@ -1,0 +1,7 @@
+prueba,nombre,veredicto,duracion_s,confirmado,detalle,mediciones
+conexion,Conexión,PASS,0.547,—,"Firmware EEZYBOT-FW v0.4, latencia media 6.2 ms","{""version_firmware"": ""0.4"", ""latencia_media_ms"": 6.2, ""latencia_max_ms"": 16.0}"
+limites,Límites de seguridad,PASS,0.109,—,10 posiciones fuera de rango rechazadas,"{""rechazos"": 10}"
+watchdog,Watchdog,PASS,1.328,—,Se detuvo solo a los 500 ms (configurado: 500 ms),"{""reaccion_ms"": 500}"
+parada,Parada de emergencia,FAIL,6.719,no,El operador respondió que no: ¿La base frenó en seco cuando se envió STOP?,{}
+recorrido,Recorrido por articulación,FAIL,9.531,no,"El operador respondió que no: ¿BASE recorrió de 0° a 180° sin trabarse, golpear ni zumbar?",{}
+gripper,Ciclos del gripper,ERROR,49.25,—,Cancelada (parada de emergencia o botón Cancelar),{}

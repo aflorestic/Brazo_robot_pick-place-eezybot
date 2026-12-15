@@ -1,0 +1,6 @@
+Kp,Ki,Kd,error_final_grados,se_paso_grados,vaiven_final_grados,oscila,repeticiones,origen
+0,0,0,2.4,0,0,no,10,simulado
+4,0,0,0.66,4.15,9.49,si,10,simulado
+1,0,0,1.1,0,0.03,no,10,simulado
+1,1,0,0.08,0,0.01,no,10,simulado
+1,1,0.02,0.07,0.08,0.08,no,10,simulado

@@ -1,0 +1,13 @@
+
+  cubo entregado: error 3.4 mm -> OK
+  pelota de vuelta en el nido: error 0.7 mm -> OK
+  cubo entregado: error 0.2 mm -> OK
+  pelota de vuelta en el nido: error 0.7 mm -> OK
+  cubo entregado: error 0.1 mm -> OK
+  pelota de vuelta en el nido: error 0.7 mm -> OK
+  cubo entregado: error 0.1 mm -> OK
+  pelota de vuelta en el nido: error 0.7 mm -> OK
+  cubo entregado: error 0.1 mm -> OK
+  pelota de vuelta en el nido: error 0.7 mm -> OK
+PRUEBA: EXITO [True, True, True, True, True, True, True, True, True, True]
+

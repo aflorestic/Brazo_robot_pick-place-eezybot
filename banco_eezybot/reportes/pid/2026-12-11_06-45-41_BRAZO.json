@@ -1,0 +1,40 @@
+{
+  "articulacion": "BRAZO",
+  "desde": 95,
+  "hasta": 125,
+  "simulado": false,
+  "ganancias": {
+    "kp": 0.5,
+    "ki": 1.5,
+    "kd": 0.0
+  },
+  "tolerancia": 2.0,
+  "calibracion": [
+    1435,
+    90,
+    2618,
+    180
+  ],
+  "metricas": {
+    "SIN_PID_EXTERNO": {
+      "mae": 1.8360544217687027,
+      "rmse": 4.2154961941941425,
+      "error_max": 28.400000000000006,
+      "error_final": -1.0999999999999943,
+      "tiempo_subida_s": 0.094,
+      "tiempo_establecimiento_s": 0.156,
+      "sobreimpulso_pct": 5.333333333333314,
+      "dentro_tolerancia": true
+    },
+    "CON_PID_EXTERNO": {
+      "mae": 1.0706293706293726,
+      "rmse": 4.304145017964001,
+      "error_max": 29.599999999999994,
+      "error_final": -0.20000000000000284,
+      "tiempo_subida_s": 0.094,
+      "tiempo_establecimiento_s": 0.156,
+      "sobreimpulso_pct": 2.666666666666657,
+      "dentro_tolerancia": true
+    }
+  }
+}

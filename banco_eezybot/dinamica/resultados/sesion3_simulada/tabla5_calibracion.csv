@@ -1,0 +1,11 @@
+sensor,angulo_conocido_grados,adc,angulo_estimado_grados,error_grados,tipo
+A,40,346.75,40,0,extremo
+A,60,429.3,60.0638,0.0638007,intermedio
+A,80,509.45,79.5443,-0.455719,intermedio
+A,100,596,100.58,0.580283,intermedio
+A,120,675.9,120,0,extremo
+B,-60,347.95,-60,0,extremo
+B,-40,428.85,-40.3223,-0.322286,intermedio
+B,-20,512.4,-20,-7.10543e-15,intermedio
+B,0,594.85,0.0547279,0.0547279,intermedio
+B,20,676.85,20,0,extremo

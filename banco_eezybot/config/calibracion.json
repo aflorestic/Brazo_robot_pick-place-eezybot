@@ -1,0 +1,89 @@
+{
+  "_nota": "Valores iniciales. Calíbralos con tu brazo: mueve cada articulación con cuidado y anota hasta dónde llega sin trabarse.",
+  "puerto": null,
+  "velocidad_grados_s": 60,
+  "articulaciones": {
+    "BASE": {
+      "min": 45,
+      "max": 170,
+      "home": 90
+    },
+    "BRAZO": {
+      "min": 90,
+      "max": 180,
+      "home": 110
+    },
+    "ANTEBRAZO": {
+      "min": 110,
+      "max": 180,
+      "home": 160
+    },
+    "GRIPPER": {
+      "min": 0,
+      "max": 45,
+      "home": 0
+    }
+  },
+  "_nota_codo": "ANTEBRAZO más BRAZO debe quedar entre min y max: fuera de ahí las piezas chocan entre sí o con la base (desde el firmware 0.4; antes era la resta).",
+  "codo": {
+    "min": 210,
+    "max": 327
+  },
+  "secuencia_pick_place": [
+    {
+      "accion": "gripper",
+      "valor": "OPEN"
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BASE": 100,
+        "BRAZO": 110,
+        "ANTEBRAZO": 120
+      }
+    },
+    {
+      "accion": "gripper",
+      "valor": "CLOSE"
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BRAZO": 90,
+        "ANTEBRAZO": 150
+      }
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BASE": 160
+      }
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BRAZO": 110,
+        "ANTEBRAZO": 120
+      }
+    },
+    {
+      "accion": "gripper",
+      "valor": "OPEN"
+    },
+    {
+      "accion": "home"
+    }
+  ],
+  "pruebas": {
+    "latencia_max_ms": 1000,
+    "gripper_ciclos": 20,
+    "repetibilidad_pose": {
+      "BASE": 90,
+      "BRAZO": 110,
+      "ANTEBRAZO": 120
+    },
+    "repetibilidad_repeticiones": 10,
+    "repetibilidad_tolerancia_mm": 3,
+    "resistencia_minutos": 15
+  }
+}

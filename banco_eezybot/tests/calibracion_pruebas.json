@@ -1,0 +1,89 @@
+{
+  "_nota": "Calibración fija para los tests (tests/conftest.py): los valores iniciales del proyecto. No es la del brazo: esa es config/calibracion.json, que cambia al calibrar y no debe romper los tests.",
+  "puerto": null,
+  "velocidad_grados_s": 60,
+  "articulaciones": {
+    "BASE": {
+      "min": 0,
+      "max": 180,
+      "home": 90
+    },
+    "BRAZO": {
+      "min": 30,
+      "max": 140,
+      "home": 90
+    },
+    "ANTEBRAZO": {
+      "min": 80,
+      "max": 180,
+      "home": 150
+    },
+    "GRIPPER": {
+      "min": 0,
+      "max": 60,
+      "home": 0
+    }
+  },
+  "_nota_codo": "ANTEBRAZO más BRAZO debe quedar entre min y max: fuera de ahí las piezas chocan entre sí o con la base (desde el firmware 0.4; antes era la resta).",
+  "codo": {
+    "min": 210,
+    "max": 327
+  },
+  "secuencia_pick_place": [
+    {
+      "accion": "gripper",
+      "valor": "OPEN"
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BASE": 60,
+        "BRAZO": 110,
+        "ANTEBRAZO": 120
+      }
+    },
+    {
+      "accion": "gripper",
+      "valor": "CLOSE"
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BRAZO": 90,
+        "ANTEBRAZO": 150
+      }
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BASE": 120
+      }
+    },
+    {
+      "accion": "mover",
+      "pose": {
+        "BRAZO": 110,
+        "ANTEBRAZO": 120
+      }
+    },
+    {
+      "accion": "gripper",
+      "valor": "OPEN"
+    },
+    {
+      "accion": "home"
+    }
+  ],
+  "pruebas": {
+    "latencia_max_ms": 1000,
+    "gripper_ciclos": 20,
+    "repetibilidad_pose": {
+      "BASE": 90,
+      "BRAZO": 110,
+      "ANTEBRAZO": 120
+    },
+    "repetibilidad_repeticiones": 10,
+    "repetibilidad_tolerancia_mm": 3,
+    "resistencia_minutos": 15
+  }
+}

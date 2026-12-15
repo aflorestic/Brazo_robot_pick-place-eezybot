@@ -1,0 +1,40 @@
+{
+  "articulacion": "ANTEBRAZO",
+  "desde": 145,
+  "hasta": 175,
+  "simulado": false,
+  "ganancias": {
+    "kp": 0.5,
+    "ki": 1.5,
+    "kd": 0.0
+  },
+  "tolerancia": 2.0,
+  "calibracion": [
+    1704,
+    110,
+    2460,
+    169
+  ],
+  "metricas": {
+    "SIN_PID_EXTERNO": {
+      "mae": 1.3609589041095935,
+      "rmse": 4.689911936550913,
+      "error_max": 31.19999999999999,
+      "error_final": 0.4000000000000057,
+      "tiempo_subida_s": 0.14,
+      "tiempo_establecimiento_s": 0.171,
+      "sobreimpulso_pct": 0.0,
+      "dentro_tolerancia": true
+    },
+    "CON_PID_EXTERNO": {
+      "mae": 1.52671232876713,
+      "rmse": 5.422460898132952,
+      "error_max": 30.0,
+      "error_final": 0.31538461538462587,
+      "tiempo_subida_s": 0.09300000000000001,
+      "tiempo_establecimiento_s": 0.171,
+      "sobreimpulso_pct": 0.0,
+      "dentro_tolerancia": true
+    }
+  }
+}

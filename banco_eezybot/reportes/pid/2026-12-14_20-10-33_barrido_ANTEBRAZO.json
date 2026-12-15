@@ -1,0 +1,59 @@
+{
+  "articulacion": "ANTEBRAZO",
+  "simulado": false,
+  "puntos": [
+    {
+      "grados": 110,
+      "mv": 1685.6,
+      "dispersion": 1
+    },
+    {
+      "grados": 120,
+      "mv": 1797.4,
+      "dispersion": 1
+    },
+    {
+      "grados": 130,
+      "mv": 1924.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 140,
+      "mv": 2053.6,
+      "dispersion": 1
+    },
+    {
+      "grados": 150,
+      "mv": 2186.0,
+      "dispersion": 2
+    },
+    {
+      "grados": 160,
+      "mv": 2310.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 170,
+      "mv": 2443.2,
+      "dispersion": 1
+    },
+    {
+      "grados": 180,
+      "mv": 2571.2,
+      "dispersion": 1
+    }
+  ],
+  "recta": {
+    "mv_por_grado": 12.76,
+    "mv_en_0": 271.1,
+    "r2": 0.99968,
+    "residuo_max_grados": 0.85,
+    "puntos": 8
+  },
+  "calibracion": [
+    1675,
+    110,
+    2568,
+    180
+  ]
+}

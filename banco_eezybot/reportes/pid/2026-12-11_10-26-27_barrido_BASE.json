@@ -1,0 +1,114 @@
+{
+  "articulacion": "BASE",
+  "simulado": false,
+  "puntos": [
+    {
+      "grados": 0,
+      "mv": 255.0,
+      "dispersion": 3
+    },
+    {
+      "grados": 10,
+      "mv": 359.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 20,
+      "mv": 497.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 30,
+      "mv": 622.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 40,
+      "mv": 744.8,
+      "dispersion": 1
+    },
+    {
+      "grados": 50,
+      "mv": 883.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 60,
+      "mv": 1002.8,
+      "dispersion": 1
+    },
+    {
+      "grados": 70,
+      "mv": 1131.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 80,
+      "mv": 1259.4,
+      "dispersion": 1
+    },
+    {
+      "grados": 90,
+      "mv": 1394.8,
+      "dispersion": 2
+    },
+    {
+      "grados": 100,
+      "mv": 1525.2,
+      "dispersion": 3
+    },
+    {
+      "grados": 110,
+      "mv": 1650.2,
+      "dispersion": 4
+    },
+    {
+      "grados": 120,
+      "mv": 1774.6,
+      "dispersion": 1
+    },
+    {
+      "grados": 130,
+      "mv": 1896.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 140,
+      "mv": 2027.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 150,
+      "mv": 2162.6,
+      "dispersion": 3
+    },
+    {
+      "grados": 160,
+      "mv": 2281.0,
+      "dispersion": 0
+    },
+    {
+      "grados": 170,
+      "mv": 2418.8,
+      "dispersion": 1
+    },
+    {
+      "grados": 180,
+      "mv": 2550.6,
+      "dispersion": 3
+    }
+  ],
+  "recta": {
+    "mv_por_grado": 12.799,
+    "mv_en_0": 239.4,
+    "r2": 0.99993,
+    "residuo_max_grados": 1.22,
+    "puntos": 19
+  },
+  "calibracion": [
+    239,
+    0,
+    2543,
+    180
+  ]
+}

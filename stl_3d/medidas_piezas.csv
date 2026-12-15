@@ -1,0 +1,18 @@
+codigo,pieza,cantidad,X_mm,Y_mm,Z_alto_mm,volumen_cm3,peso_estimado_g_por_pieza
+001,Torre / soporte servos,1,52.0,61.1,52.6,25.3,20
+002,Palanca vertical (vertical drive arm),1,46.5,13.0,7.5,2.87,3
+003,Biela (link),3,92.0,12.0,5.0,2.82,3
+004,Brazo principal (forward drive arm),1,92.5,29.0,15.0,13.06,12
+005,Brazo horizontal,1,127.5,15.0,8.0,8.76,8
+006,Triángulo (triangular link),1,9.0,58.3,29.2,4.32,4
+009,Placa de servo,2,34.0,26.0,2.5,1.26,2
+010,Base (basement),1,94.7,87.5,31.0,42.63,35
+011,Plato giratorio (round plate),1,72.0,72.0,8.5,18.33,15
+012,Soporte de pinza (claw support),1,54.0,25.0,38.2,6.67,6
+013,Dedo derecho,1,58.4,14.0,9.0,1.46,2
+014,Dedo izquierdo,1,58.4,14.5,9.0,1.39,2
+015,Engranaje motriz,1,20.0,20.0,5.0,0.64,1
+016,Engranaje conducido,1,28.0,21.5,7.0,1.42,2
+017,Rampa (opcional),1,131.0,114.4,112.3,63.96,64
+018,Soporte Pololu Maestro,1,33.0,21.0,50.0,10.22,10
+019,Pelota (opcional),1,12.0,12.0,12.0,0.9,1

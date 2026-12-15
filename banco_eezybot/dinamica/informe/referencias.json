@@ -1,0 +1,57 @@
+[
+ {
+  "clave": "spong",
+  "cita": "Spong et al., 2020",
+  "apa": "Spong, M. W., Hutchinson, S. y Vidyasagar, M. (2020). *Robot modeling and control* (2.ª ed.). Wiley."
+ },
+ {
+  "clave": "sg90",
+  "cita": "TowerPro, s.f.",
+  "apa": "TowerPro. (s.f.). *SG90 9 g micro servo* [Hoja de datos]. https://tams.informatik.uni-hamburg.de/lehre/2023ss/vorlesung/es/doc/sg90.pdf"
+ },
+ {
+  "clave": "thingiverse",
+  "cita": "daGHIZmo, 2015",
+  "apa": "daGHIZmo. (2015). *EEZYbotARM* [Modelo 3D]. Thingiverse. https://www.thingiverse.com/thing:1015238"
+ },
+ {
+  "clave": "eberly",
+  "cita": "Eberly, 2009",
+  "apa": "Eberly, D. (2009). *Polyhedral mass properties (revisited)*. Geometric Tools. https://www.geometrictools.com/Documentation/PolyhedralMassProperties.pdf"
+ },
+ {
+  "clave": "pla",
+  "cita": "NatureWorks, s.f.",
+  "apa": "NatureWorks. (s.f.). *Ingeo biopolymer 4043D technical data sheet: 3D printing monofilament* [Hoja técnica]. https://datasheet.sic-components.com/TechnicalDataSheet_4043D_3D-monofilament_pdf.pdf%3Fla%3Den"
+ },
+ {
+  "clave": "relleno",
+  "cita": "Prusa Research, s.f.",
+  "apa": "Prusa Research. (s.f.). *Infill*. Prusa Knowledge Base. https://help.prusa3d.com/article/infill_42"
+ },
+ {
+  "clave": "analogread",
+  "cita": "Arduino, s.f.-a",
+  "apa": "Arduino. (s.f.-a). *analogRead()*. Arduino Documentation. https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/"
+ },
+ {
+  "clave": "servo_lib",
+  "cita": "Arduino, s.f.-b",
+  "apa": "Arduino. (s.f.-b). *Servo library: API documentation*. GitHub. https://github.com/arduino-libraries/Servo/blob/master/docs/api.md"
+ },
+ {
+  "clave": "arduino_servo_power",
+  "cita": "Arduino, s.f.-c",
+  "apa": "Arduino. (s.f.-c). *Servo motor basics with Arduino*. Arduino Documentation. https://docs.arduino.cc/learn/electronics/servo-motors/"
+ },
+ {
+  "clave": "servo_interno",
+  "cita": "Pololu, s.f.",
+  "apa": "Pololu. (s.f.). *Gettin' all up in your servos* [Entrada de blog]. https://www.pololu.com/blog/13"
+ },
+ {
+  "clave": "romero",
+  "cita": "Romero, 2018",
+  "apa": "Romero, V. (2018, 21 de enero). *Brazo robot eezy bot Arm Arduino - LabVIEW 1 - Robotic Arm* [Video]. YouTube. https://www.youtube.com/watch?v=r0965C587mE"
+ }
+]

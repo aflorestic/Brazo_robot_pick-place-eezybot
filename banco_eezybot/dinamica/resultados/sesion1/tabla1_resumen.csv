@@ -1,0 +1,5 @@
+articulacion,nombre,masa_movil_kg,cx_m,cy_m,cz_m,inercia_eje_Mii_kgm2,motor_transmision
+1,Base,0.122628,0.0259833,-0.00303428,0.084163,0.000428794,SG90 directo al plato 011 (1:1)
+2,Brazo,0.0189353,0.0059744,-0.00891085,0.117656,0.000279962,SG90 directo al brazo 004 (1:1)
+3,Antebrazo,0.0397174,0.0795293,-0.00314899,0.12411,0.000170306,SG90 -> palanca 002 -> paralelogramo 003a (1:1 en beta)
+4,Gripper,0.00578061,0.129985,-0.00110832,0.110451,2.36194e-06,"SG90 -> engranajes 015/016 (1:1, dedos opuestos)"

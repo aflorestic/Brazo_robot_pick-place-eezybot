@@ -1,0 +1,9 @@
+articulacion,nombre,q0_grados,qf_grados,duracion_s
+1,Base,-45,45,3
+2,Brazo,60,100,3
+3,Antebrazo,-40,10,3
+4,Gripper,0,20,3
+1,Base,-45,45,1.5
+2,Brazo,60,100,1.5
+3,Antebrazo,-40,10,1.5
+4,Gripper,0,20,1.5

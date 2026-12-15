@@ -1,0 +1,21 @@
+[PRUEBA FINAL] objetivo: x=150.0 y=60.0 z=90.0 mm
+  alcanzable. Cinematica inversa: q1=22.49  q2=63.98  q3=-84.62 grados (beta=-20.64)
+  limites: q1 en [-110, 110], q2 en [35, 125], q3 en [-160, -10], beta en [-75, 35] -> OK
+  trayectoria quintica en el espacio articular, duracion 1.50 s
+  TCP medido en Webots: x=150.0 y=60.0 z=90.0 mm -> error 0.00 mm
+-----
+[PRUEBA FINAL] objetivo: x=120.0 y=-80.0 z=40.0 mm
+  alcanzable. Cinematica inversa: q1=-32.92  q2=50.64  q3=-109.07 grados (beta=-58.43)
+  limites: q1 en [-110, 110], q2 en [35, 125], q3 en [-160, -10], beta en [-75, 35] -> OK
+  trayectoria quintica en el espacio articular, duracion 1.56 s
+  TCP medido en Webots: x=120.0 y=-80.0 z=40.0 mm -> error 0.00 mm
+-----
+[PRUEBA FINAL] objetivo: x=250.0 y=0.0 z=100.0 mm
+  NO alcanzable: hace falta un alcance de 205.5 mm y el brazo llega a 160.0 mm
+-----
+[PRUEBA FINAL] objetivo: x=-100.0 y=-100.0 z=80.0 mm
+  NO alcanzable: la base tendria que girar -134.2 grados (limite 110)
+-----
+[PRUEBA FINAL] objetivo: x=60.0 y=0.0 z=200.0 mm
+  NO alcanzable: la solucion de la cinematica inversa viola los limites articulares
+-----

@@ -1,0 +1,40 @@
+{
+  "articulacion": "BASE",
+  "desde": 75,
+  "hasta": 105,
+  "simulado": false,
+  "ganancias": {
+    "kp": 0.5,
+    "ki": 1.5,
+    "kd": 0.0
+  },
+  "tolerancia": 2.0,
+  "calibracion": [
+    239,
+    0,
+    2543,
+    180
+  ],
+  "metricas": {
+    "SIN_PID_EXTERNO": {
+      "mae": 1.7115942028985494,
+      "rmse": 4.663471991391472,
+      "error_max": 29.5,
+      "error_final": -0.7958333333333307,
+      "tiempo_subida_s": 0.125,
+      "tiempo_establecimiento_s": 0.187,
+      "sobreimpulso_pct": 3.000000000000019,
+      "dentro_tolerancia": true
+    },
+    "CON_PID_EXTERNO": {
+      "mae": 1.8348484848484867,
+      "rmse": 5.967931980276931,
+      "error_max": 30.200000000000003,
+      "error_final": 0.44545454545454727,
+      "tiempo_subida_s": 0.125,
+      "tiempo_establecimiento_s": 0.203,
+      "sobreimpulso_pct": 5.999999999999991,
+      "dentro_tolerancia": true
+    }
+  }
+}

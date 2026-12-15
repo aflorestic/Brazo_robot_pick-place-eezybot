@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco EEZYbot</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <svg class="marca-icono" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27h20M10 27v-4h12v4M16 23V15l8-6M24 9l3-2M24 9l2 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.4" fill="currentColor"/><circle cx="24" cy="9" r="2.1" fill="currentColor"/></svg>
+      <div>
+        <strong>Banco EEZYbot</strong>
+        <span>EEZYbotARM MK1</span>
+      </div>
+    </div>
+
+    <nav class="pestanas" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-control" aria-controls="panel-control" aria-selected="true">Control</button>
+      <button role="tab" id="tab-pruebas" aria-controls="panel-pruebas" aria-selected="false">Pruebas <span class="pastilla-corrida" id="pastilla-corrida" hidden></span></button>
+      <button role="tab" id="tab-calibracion" aria-controls="panel-calibracion" aria-selected="false">Calibración</button>
+      <button role="tab" id="tab-consola" aria-controls="panel-consola" aria-selected="false">Consola</button>
+    </nav>
+
+    <div class="enlace" id="enlace">
+      <span class="enlace-punto" aria-hidden="true"></span>
+      <span class="enlace-texto" id="enlace-texto">Sin conexión</span>
+      <button class="boton-texto" id="boton-desconectar" hidden>Desconectar</button>
+    </div>
+
+    <button class="paro" id="boton-paro" title="Parada de emergencia (tecla Esc)" disabled>
+      <span class="paro-hongo" aria-hidden="true"></span>
+      <span class="paro-texto">PARO<small>Esc</small></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Sin conexión: la página enseña cómo empezar -->
+    <section class="conectar" id="conectar" hidden>
+      <div class="conectar-caja">
+        <h1>Conecta el brazo</h1>
+        <p>Elige el puerto USB del Arduino, o usa el simulador para practicar sin el robot.</p>
+        <div class="conectar-opciones">
+          <div class="opcion">
+            <h2>Arduino</h2>
+            <label class="campo">
+              <span>Puerto</span>
+              <select id="lista-puertos"></select>
+            </label>
+            <div class="fila-botones">
+              <button class="boton primario" id="boton-conectar-serie">Conectar</button>
+              <button class="boton" id="boton-refrescar">Buscar de nuevo</button>
+            </div>
+            <p class="nota" id="nota-puertos"></p>
+          </div>
+          <div class="opcion">
+            <h2>Simulador</h2>
+            <p class="nota">El mismo firmware, dentro de la computadora. Ideal para preparar pruebas.</p>
+            <button class="boton" id="boton-conectar-sim">Usar simulador</button>
+          </div>
+        </div>
+        <p class="error" id="error-conexion" role="alert"></p>
+      </div>
+    </section>
+
+    <div class="paneles" id="paneles" hidden>
+      <!-- CONTROL -->
+      <section class="panel panel-control" id="panel-control" role="tabpanel" aria-labelledby="tab-control">
+        <div class="escenario" id="escenario">
+          <div class="lienzo3d" id="lienzo3d" role="img" aria-label="Vista 3D del brazo: arrastra para girar la cámara"></div>
+          <figure class="plancha" id="plano" hidden>
+            <svg id="dibujo" viewBox="0 0 640 440" role="img" aria-label="Vista lateral del brazo">
+              <defs>
+                <pattern id="cuadro" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" class="cuadro-fino"/>
+                </pattern>
+                <pattern id="cuadro-grueso" width="100" height="100" patternUnits="userSpaceOnUse" x="40" y="20">
+                  <rect width="100" height="100" fill="url(#cuadro)"/>
+                  <path d="M100 0H0V100" fill="none" class="cuadro-grueso"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="440" class="plancha-fondo"/>
+              <rect width="640" height="440" fill="url(#cuadro-grueso)"/>
+              <g id="guias-angulo" class="guias"></g>
+              <g id="brazo-fantasma" class="brazo fantasma" hidden></g>
+              <g id="brazo-real" class="brazo"></g>
+              <g id="arcos" class="arcos"></g>
+              <g id="vista-superior" class="vista-superior" transform="translate(540 92)"></g>
+            </svg>
+          </figure>
+          <div class="hud hud-arriba">
+            <div class="segmento hud-segmento" role="group" aria-label="Tipo de vista">
+              <button data-modo="3d" aria-pressed="true">3D</button>
+              <button data-modo="plano" aria-pressed="false">Plano</button>
+            </div>
+            <div class="segmento hud-segmento" role="group" aria-label="Cámara" id="vistas-camara">
+              <button data-vista="3/4">3/4</button>
+              <button data-vista="frente">Frente</button>
+              <button data-vista="lado">Lado</button>
+              <button data-vista="arriba">Arriba</button>
+            </div>
+          </div>
+          <div class="hud hud-abajo">
+            <span class="estado-chip" id="estado-mov">En reposo</span>
+            <span class="pista" id="pista">Arrastra para girar la cámara · rueda para acercar</span>
+          </div>
+        </div>
+
+        <div class="mando">
+          <div class="aviso-detenido" id="aviso-detenido" hidden>
+            <p><strong>Brazo detenido.</strong> Los servos están sueltos. Revisa que nada estorbe antes de seguir.</p>
+            <button class="boton primario" id="boton-habilitar">Reactivar</button>
+          </div>
+          <div id="articulaciones"></div>
+          <div class="pinza">
+            <span class="etiqueta">Gripper</span>
+            <div class="segmento" role="group" aria-label="Gripper">
+              <button id="boton-cerrar" aria-pressed="true">Cerrado</button>
+              <button id="boton-abrir" aria-pressed="false">Abierto</button>
+            </div>
+            <output class="valor-chico" id="valor-gripper">0°</output>
+          </div>
+          <div class="mando-pie">
+            <button class="boton" id="boton-home">Ir a home</button>
+            <label class="campo en-linea">
+              <span>Velocidad</span>
+              <select id="velocidad">
+                <option value="30">30 °/s</option>
+                <option value="60" selected>60 °/s</option>
+                <option value="90">90 °/s</option>
+                <option value="120">120 °/s</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <section class="telemetria" aria-labelledby="titulo-telemetria">
+          <div class="telemetria-cabeza">
+            <h2 id="titulo-telemetria">Telemetría</h2>
+            <span class="nota">Últimos 30 s · línea: posición · punteada: objetivo</span>
+            <ul class="leyenda" id="leyenda"></ul>
+          </div>
+          <div class="grafica" id="grafica-caja">
+            <canvas id="grafica" role="img" aria-label="Ángulo de cada articulación en los últimos 30 segundos"></canvas>
+            <div class="tooltip" id="tooltip" hidden></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- PRUEBAS -->
+      <section class="panel panel-pruebas" id="panel-pruebas" role="tabpanel" aria-labelledby="tab-pruebas" hidden>
+        <div class="pregunta" id="pregunta" hidden aria-live="assertive">
+          <p class="pregunta-texto" id="pregunta-texto"></p>
+          <div class="pregunta-acciones" id="pregunta-acciones"></div>
+        </div>
+
+        <div class="pruebas-cuerpo">
+          <div class="pruebas-lista">
+            <div class="pruebas-cabeza">
+              <h2>Pruebas de funcionamiento</h2>
+              <label class="check"><input type="checkbox" id="marcar-todas" checked> Todas</label>
+            </div>
+            <ol id="lista-pruebas"></ol>
+          </div>
+
+          <aside class="pruebas-lado">
+            <div class="ejecutar">
+              <button class="boton primario grande" id="boton-ejecutar">Ejecutar pruebas</button>
+              <button class="boton grande peligro" id="boton-cancelar" hidden>Cancelar corrida</button>
+              <label class="check"><input type="checkbox" id="sin-preguntas"> Sin preguntas (automático)</label>
+              <p class="nota">Las pruebas marcadas con ojo te preguntan lo que solo se ve mirando el brazo. En automático quedan "sin confirmación visual".</p>
+              <div class="ajustes">
+                <label class="campo en-linea"><span>Resistencia</span><input type="number" id="op-resistencia" min="0.1" max="120" step="0.5" value="15"><span class="unidad">min</span></label>
+                <label class="campo en-linea"><span>Ciclos del gripper</span><input type="number" id="op-gripper" min="1" max="500" value="20"></label>
+              </div>
+              <p class="progreso" id="progreso" aria-live="polite"></p>
+            </div>
+
+            <div class="reportes">
+              <h2>Historial</h2>
+              <div class="historial" id="historial-caja">
+                <svg id="historial" role="img" aria-label="Resultados de las últimas corridas"></svg>
+                <div class="leyenda-historial">
+                  <span><i class="m PASS"></i>PASS</span><span><i class="m FAIL"></i>FAIL</span>
+                  <span><i class="m ERROR"></i>ERROR</span><span><i class="m OMITIDA"></i>Omitida</span>
+                </div>
+              </div>
+              <ul id="lista-reportes"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CALIBRACIÓN -->
+      <section class="panel panel-calibracion" id="panel-calibracion" role="tabpanel" aria-labelledby="tab-calibracion" hidden>
+        <div class="calibracion-intro">
+          <h2>Calibración</h2>
+          <p>Busca hasta dónde llega cada articulación <strong>sin trabarse ni zumbar</strong>. Escribe un ángulo y pulsa <em>Probar</em>: el brazo va lento hasta ahí, aunque esté fuera de los límites actuales. Cuando estés conforme, guarda.</p>
+        </div>
+        <table class="tabla-calibracion">
+          <thead>
+            <tr><th>Articulación</th><th>Mínimo</th><th>Home</th><th>Máximo</th><th>Ahora</th></tr>
+          </thead>
+          <tbody id="filas-calibracion"></tbody>
+        </table>
+        <p class="error" id="error-calibracion" role="alert"></p>
+        <div class="fila-botones">
+          <button class="boton primario" id="boton-guardar-cal">Guardar y enviar al robot</button>
+          <button class="boton" id="boton-descartar-cal">Descartar cambios</button>
+        </div>
+      </section>
+
+      <!-- CONSOLA -->
+      <section class="panel panel-consola" id="panel-consola" role="tabpanel" aria-labelledby="tab-consola" hidden>
+        <div class="consola-registro" id="registro" role="log" aria-live="off" tabindex="0"></div>
+        <form class="consola-entrada" id="form-consola" autocomplete="off">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input id="entrada-consola" spellcheck="false" placeholder="MOVE BASE 120 800" aria-label="Comando">
+          <button class="boton primario" type="submit">Enviar</button>
+        </form>
+        <div class="atajos" id="atajos">
+          <button class="chip" data-cmd="PING">PING</button>
+          <button class="chip" data-cmd="STATUS">STATUS</button>
+          <button class="chip" data-cmd="INFO">INFO</button>
+          <button class="chip" data-cmd="LIMITS BRAZO">LIMITS BRAZO</button>
+          <button class="chip" data-cmd="HOME">HOME</button>
+          <button class="chip" data-cmd="GRIP OPEN">GRIP OPEN</button>
+          <button class="chip" data-cmd="GRIP CLOSE">GRIP CLOSE</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <script type="module" src="escena3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

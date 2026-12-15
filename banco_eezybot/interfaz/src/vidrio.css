@@ -1,0 +1,653 @@
+/* El vidrio de la página, estilo «Noche» (elegido el 5 dic 2026). Los colores están en index.css; aquí, cómo se arma cada pieza.
+   Va sin capa (@layer) a propósito: así le gana a las utilidades de Tailwind. Se carga después de index.css (main.tsx).
+   Lo que el CSS no puede hacer solo (el filtro de cada placa, la mesa de fondo y qué articulación se mueve) está en
+   componentes/Vidrio.tsx. Cada pieza se busca por su nombre de zona (data-zona) en los componentes.
+
+   Material    El vidrio ahumado no es esmerilado: se ve a través. Solo acota la luz de atrás (el robot blanco baja, la mesa
+               negra se conserva) y encima lleva un velo fino de humo. Cada placa tiene una CARA, donde se lee, y un CANTO
+               que es el grosor del vidrio: ahí la imagen se dobla (el filtro está en componentes/Vidrio.tsx).
+   Luz         Una sola lámpara, arriba y al centro, la misma que cae sobre el robot. Enciende el filo del lado que la mira
+               (--foco) y se apaga hacia abajo. Lo único que brilla solo es lo elegido y el canto de lo que se mueve.
+   Profundidad Lo que más se usa está más cerca, y lo más cerca es más claro: mesa < lectura (riel y datos) < mandos < teclas <
+               lo que flota un momento (avisos, ayudas, paleta). Lo que se escribe va hundido y es más oscuro.
+   Relojes     Los diales y la pinza son instrumentos de cristal, con sus propios colores (--reloj-* en index.css). De noche
+               son negros: sobre negro los cuatro colores de las articulaciones se leen igual de bien.
+   Pantalla    El monitor de la Consola no es vidrio: es un aparato con su pantalla en un marco negro, LCD gris verdoso de
+               día y negra con luz propia de noche (--pantalla-* en index.css).
+   Esquinas    Concéntricas: placa 20, tecla del riel 11 (20 - 10 de margen, más el surco), tecla suelta y campo 10.
+   Color       Blanco hueso para lo elegido y nada más. El ámbar y el rojo quedan libres para avisar, como en una cabina
+               (además, el ámbar ya es el color de la pinza). */
+
+/* ================================================================== 1. Con la lente el humo se aclara un punto */
+:root[data-lente] {
+  --lejos: rgba(228, 227, 224, 0.34);
+  --cerca: rgba(246, 245, 242, 0.4);
+  --tupido: rgba(238, 237, 234, 0.62);
+  --precaucion: rgba(247, 219, 150, 0.74);
+}
+
+:root.dark[data-lente] {
+  --lejos: rgba(19, 18, 16, 0.44);
+  --cerca: rgba(54, 50, 45, 0.68);
+  --tupido: rgba(24, 22, 20, 0.62);
+  --precaucion: rgba(78, 57, 16, 0.8);
+}
+
+/* ================================================================== 2. Placas de vidrio */
+:root {
+  & * { border-color: var(--linea); }
+
+  /* Con :where pesa poco: más abajo cada placa cambia lo suyo */
+  & :where([data-zona="riel"], [data-zona="cabecera"], [data-zona="vista"], [data-zona="indicadores"], [data-zona="sensores"], [data-zona="telemetria"], [data-zona="mandos"], [data-zona="punto"],
+    [data-zona="tarjeta"], [data-zona="pregunta"], [data-zona="paleta"], [data-zona="conectar"] > div > .hoja,
+    [data-zona="detenido"] > .hoja) {
+    --foco: 50% 0;
+    --caida: 88%;    /* hasta dónde baja la luz por el filo */
+    --grueso: 6px;
+    isolation: isolate;
+    border-radius: var(--r-panel);
+    background: var(--canto);
+    box-shadow: var(--sombra);
+    backdrop-filter: var(--lente, var(--filtro, blur(var(--desenfoque, 2px)) var(--acota)));
+
+    /* La cara: donde se lee */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: var(--grueso);
+      border-radius: calc(var(--r-panel) - var(--grueso));
+      background: var(--barniz), var(--humo, var(--lejos));
+      box-shadow: 0 0 0 1px var(--surco), inset 0 1px 0 var(--luz-baja);
+      pointer-events: none;
+    }
+    /* El filo: 1 px de luz que nace del lado de la lámpara y se apaga hacia abajo */
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(72% var(--caida) at var(--foco), var(--luz), var(--luz-media) 42%, var(--luz-baja));
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      pointer-events: none;
+    }
+  }
+  & :is([data-zona="indicadores"], [data-zona="sensores"], [data-zona="telemetria"], [data-zona="mandos"], [data-zona="punto"], [data-zona="tarjeta"], [data-zona="pregunta"],
+    [data-zona="cabecera"], [data-zona="paleta"], [data-zona="conectar"] > div > .hoja, [data-zona="detenido"] > .hoja) { position: relative; }
+
+  /* Más cerca de la mano, más claro */
+  & [data-zona="mandos"] { --humo: var(--cerca); --grueso: 7px; }
+  & [data-zona="punto"] { --humo: var(--cerca); }
+  & [data-zona="vista"] { --humo: var(--cerca); --grueso: 5px; }
+  /* Los datos miran a la lámpara desde la derecha */
+  & :is([data-zona="indicadores"], [data-zona="sensores"], [data-zona="telemetria"], [data-zona="punto"]) { --foco: 0 0; }
+  & :is([data-zona="riel"], [data-zona="telemetria"], [data-zona="tarjeta"], [data-zona="paleta"]) { --caida: 280px; }
+  & :is([data-zona="indicadores"], [data-zona="sensores"], [data-zona="telemetria"]) { --humo: var(--tiras); }
+  & [data-zona="telemetria"] { --border: #827f7a; }
+  & :is([data-zona="indicadores"], [data-zona="sensores"]) > :not(:first-child) {
+    border-color: transparent;
+    background: linear-gradient(var(--linea), var(--linea)) 0 50% / 1px calc(100% - 28px) no-repeat;
+  }
+  /* Lo denso va en un vidrio más tupido */
+  & :is([data-zona="tarjeta"], [data-zona="conectar"] > div > .hoja) { --humo: var(--tupido); }
+  & [data-zona="pregunta"] { --humo: var(--precaucion); background: var(--canto) !important; }
+
+  /* Lo que flota un momento: macizo, porque va encima de otro texto */
+  & [data-zona="paleta"], & [data-zona="detenido"] > .hoja { --humo: var(--flota); --grueso: 5px; box-shadow: var(--sombra-flota); }
+  & [data-zona="detenido"] > .hoja { --r-panel: 18px; --grueso: 4px; backdrop-filter: none; background: var(--panel); }
+  & :is([data-zona="estado"] > .hoja, [data-zona="ayuda"]) {
+    background: var(--flota);
+    box-shadow: inset 0 1px 0 var(--luz-media), inset 0 0 0 1px var(--luz-baja), 0 0 0 1px var(--surco), var(--sombra-flota);
+  }
+  & [data-zona="estado"] > .hoja { border-radius: 12px; }
+  & [data-zona="velo"] { background: var(--velo); backdrop-filter: none; grid-template-columns: minmax(0, 560px); }
+  & [data-zona="paleta"] {
+    padding: 5px;
+    & [cmdk-list] { padding: 9px; scroll-padding-block: 9px 22px; mask: linear-gradient(#000 calc(100% - 22px), transparent); }
+    & [cmdk-list-sizer] { padding-bottom: 13px; }
+    & [cmdk-item][data-selected="true"] { background: var(--cara-elegida); box-shadow: var(--filo-elegida); color: var(--primary-foreground); }
+    & [cmdk-item][data-selected="true"] :is(svg, kbd) { color: inherit; }
+    & kbd { border-color: currentColor; background: none; }
+  }
+}
+:root.dark [data-zona="telemetria"] { --border: #6b655b; }
+/* Las tarjetas nunca van sobre el robot, así que de día admiten tonos más vivos. Las barras de Calibración son anchas: llevan el
+   color de siempre, con un contorno que las separa del fondo. */
+:root:not(.dark) [data-zona="tarjeta"] {
+  --c-base: #2a78d6;
+  --c-brazo: #eb6834;
+  --c-antebrazo: #1baf7a;
+  --c-gripper: #eda100;
+  --ok: #0a5738;
+  --falla: #9c1616;
+  --alerta: #6d4200;
+}
+/* El dibujo plano es papel bajo la lámpara: más claro que la mesa, con la cuadrícula más tenue */
+:root:not(.dark) [data-zona="plano"] { --mesa: #d3d2cf; --mesa-sombra: #ecebe8; --mesa-linea: rgba(36, 34, 32, 0.2); }
+:root.dark [data-zona="plano"] { --mesa-linea: rgba(246, 240, 226, 0.22); }   /* los grados caen sobre las líneas */
+:root [data-zona="tarjeta"] .bg-muted > .opacity-70 { opacity: 1; box-shadow: inset 0 0 0 1px rgba(26, 24, 21, 0.45); }
+
+/* ================================================================== 3. Teclas: vidrio retroiluminado */
+:root .tecla {
+  background: var(--lado);
+  box-shadow: var(--encaje);
+
+  /* La luz entra por arriba y sale por el borde de abajo, como en un bloque de vidrio */
+  &::before {
+    inset: 1px 1px 4px;
+    border-radius: calc(var(--r-tecla) - 1px);
+    background: var(--cara-tecla);
+    box-shadow: var(--filo-tecla);
+    transition: inset 70ms, filter 120ms;
+  }
+  &:hover::before { filter: brightness(1.13); }
+  &:is(:active, [aria-checked="true"], [aria-current="page"])::before { inset: 4px 1px 1px; }
+
+  /* Elegida: hundida y encendida. Se ve la pared del hueco por donde bajó. */
+  &:is([data-variante="primario"], [aria-checked="true"], [aria-current="page"])::before { background: var(--cara-elegida); box-shadow: var(--filo-elegida); }
+  &:is([aria-checked="true"], [aria-current="page"]) { background: var(--hueco-elegida); box-shadow: var(--encaje), var(--derrame); }
+  &:is([aria-checked="true"], [aria-current="page"]):hover::before { filter: none; }
+  &[data-variante="primario"]:active { background: var(--hueco-elegida); }
+
+  /* Ocupada: una línea de luz late en su borde mientras el robot responde */
+  &[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 22% 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: latido 0.9s ease-in-out infinite;
+  }
+}
+/* Las lucecitas amarillas («Simulador», «Moviéndose», pruebas en curso) se perderían sobre el vidrio claro */
+:root:not(.dark) :is([class*="#f2b90f"], [class*="#e0b80f"]) { background: #e0a000; box-shadow: 0 0 0 1px #7a5200; }
+:root:not(.dark) .tecla:hover::before { filter: brightness(0.94); }
+:root:not(.dark) .tecla[data-variante="primario"]:hover::before { filter: brightness(1.35); }
+
+/* ================================================================== 4. Relojes: diales y pinza, de cristal (sus colores son los --reloj-* de index.css) */
+:root {
+  /* Los colores encendidos y la letra hueso valen dentro del reloj */
+  & :is([data-slot="ui-dial"], [data-zona="pinza"]) { --c-base: var(--reloj-c-base); --c-brazo: var(--reloj-c-brazo); --c-antebrazo: var(--reloj-c-antebrazo); --c-gripper: var(--reloj-c-gripper); }
+  & :is([data-slot="ui-dial"] [role="slider"], [data-zona="pinza"]) {
+    --foreground: var(--reloj-texto);
+    --cristal: var(--reloj-cristal);
+    isolation: isolate;
+    color: var(--foreground);
+  }
+  /* El brillo del cristal: no gira, porque la lámpara no se mueve */
+  & :is([data-slot="ui-dial"] [role="slider"], [data-zona="pinza"])::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 50%;
+    background: var(--reloj-brillo);
+    pointer-events: none;
+  }
+
+  & [data-slot="ui-dial"] > div + div { width: 152px; }   /* los números de los extremos, por fuera del bisel */
+  & [data-slot="ui-dial"] [role="slider"] {
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -4px;
+      border: 4px solid transparent;
+      border-radius: 50%;
+      background: var(--cristal) padding-box, var(--bisel) border-box;
+      box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, var(--sombra-reloj);
+      transition: box-shadow 220ms;
+      pointer-events: none;
+    }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 7px; }
+
+    & > svg line { filter: none; }
+    & > svg line:not([data-lit]) { stroke: var(--reloj-marca); }
+
+    /* La perilla: gira, así que su luz propia es pareja; la que le cae de arriba va en la capa del número, que no gira */
+    & > svg + div {
+      background: var(--reloj-perilla);
+      box-shadow: var(--reloj-perilla-sombra);
+      & > span { top: 7px; height: 15px; box-shadow: none; }
+    }
+    & > svg + div + div {
+      isolation: isolate;
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 26px;
+        border-radius: 50%;
+        background: var(--reloj-luz-numero);
+        box-shadow: var(--reloj-filo-numero);
+      }
+    }
+  }
+
+  /* La pinza: el mismo reloj. El aro de color, que crece con la apertura, queda entre el cristal y el bisel. */
+  & [data-zona="pinza"] {
+    --contorno: 0 0 0 4px var(--reloj-hueco), var(--sombra-aro);
+    --sombra-aro: var(--reloj-sombra-aro);
+    --panel: var(--reloj-pieza);
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 4px;
+    background: var(--cristal);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--bisel);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      pointer-events: none;
+    }
+    &:hover { --cristal: var(--reloj-cristal-encima); }
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 11px; }
+  }
+}
+/* Bloqueado (PARO o pruebas en curso): el reloj sigue en su sitio con las luces apagadas, y su número se lee */
+:root {
+  & [data-slot="ui-dial"][aria-disabled="true"], & [data-zona="pinza"]:disabled { opacity: 1; }
+  & [data-slot="ui-dial"][aria-disabled="true"] [role="slider"], & [data-zona="pinza"]:disabled { --foreground: var(--reloj-apagado); }
+  & [data-slot="ui-dial"][aria-disabled="true"] [role="slider"] > :is(svg, svg + div), & [data-zona="pinza"]:disabled > svg { opacity: 0.45; filter: saturate(0.15); }
+  & [data-zona="pinza"]:disabled { box-shadow: 0 0 0 4px var(--reloj-hueco) !important; }   /* el aro de color viene escrito en el botón */
+}
+/* Lo que se mueve enciende apenas el canto de su reloj, con su color */
+:root[data-mueve~="base"] [role="slider"][aria-label="Base"]::before,
+:root[data-mueve~="brazo"] [role="slider"][aria-label="Brazo"]::before,
+:root[data-mueve~="antebrazo"] [role="slider"][aria-label="Antebrazo"]::before {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--lumesec) 86%, transparent), 0 0 12px 0 color-mix(in srgb, var(--lumesec) 24%, transparent), var(--sombra-reloj);
+}
+:root[data-mueve~="gripper"] [data-zona="pinza"] {
+  --sombra-aro: 0 0 0 9.5px color-mix(in srgb, var(--c-gripper) 86%, transparent), 0 0 12px 8px color-mix(in srgb, var(--c-gripper) 24%, transparent);
+}
+
+/* ================================================================== 4b. La luz testigo de la pantalla de conexión
+   Se arma como los relojes: aro pulido (--bisel), cristal (--reloj-cristal) y el brillo fijo arriba (--reloj-brillo); adentro,
+   un disco de luz con los colores --testigo-* de index.css. Cinco dibujos, que se leen igual sin movimiento:
+     apagada   vidrio oscuro                         (buscando: con un anillo punteado que late rápido)
+     brasa     apagada con un punto de luz al centro  (sin Arduino: late despacio mientras vigila)
+     encendida blanco hueso con halo                  (con Arduino; conectando: late rápido)
+     a medias  el contorno encendido, el centro no    (elegido a mano)
+     ámbar     --alerta con el triángulo              (no se pudo conectar) */
+[data-zona="conectar"] {
+  --testigo-t: 88px;      /* la luz entera, con su aro */
+  --testigo-disco: 48px;  /* el disco de luz */
+
+  & .testigo {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--testigo-t);
+    height: var(--testigo-t);
+    border-radius: 50%;
+  }
+  /* El aro pulido y el cristal, como en los diales */
+  & .testigo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 4px solid transparent;
+    border-radius: 50%;
+    background: var(--reloj-cristal) padding-box, var(--bisel) border-box;
+    box-shadow: var(--sombra-reloj);
+  }
+  /* El brillo del cristal: por encima de la luz y quieto, porque la lámpara no se mueve */
+  & .testigo::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--reloj-brillo);
+    pointer-events: none;
+  }
+
+  /* El disco, encajado en el cristal con su hueco */
+  & .testigo-disco {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--testigo-disco);
+    height: var(--testigo-disco);
+    border-radius: 50%;
+    background: var(--testigo-apagada);
+    box-shadow: var(--testigo-reflejo), 0 0 0 3px var(--reloj-hueco), 0 0 0 4px var(--surco);
+    transition: box-shadow 200ms;
+  }
+  & [data-luz="encendida"] .testigo-disco {
+    background: var(--testigo-encendida);
+    box-shadow: inset 0 0 0 1px var(--testigo-canto), 0 0 0 3px var(--reloj-hueco), var(--testigo-halo);
+  }
+  /* A medias: el contorno encendido y el centro apagado */
+  & [data-luz="medias"] .testigo-disco {
+    box-shadow: var(--testigo-reflejo), 0 0 0 3px var(--reloj-hueco), var(--testigo-halo-medio);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--testigo-encendida);
+      mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    }
+  }
+  /* Ámbar: no se pudo conectar */
+  & [data-luz="alerta"] .testigo-disco {
+    color: var(--primary-foreground);
+    background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--alerta) 60%, var(--luz)), var(--alerta) 74%);
+    box-shadow: inset 0 0 0 1px var(--surco), 0 0 0 3px var(--reloj-hueco), 0 0 14px 3px color-mix(in srgb, var(--alerta) 45%, transparent);
+  }
+  & .testigo-icono {
+    width: 42%;
+    height: 42%;
+    margin-top: -6%;   /* el triángulo pesa abajo: así queda al centro a la vista */
+  }
+
+  /* La brasa: la luz en espera mientras vigila */
+  & .testigo-brasa {
+    width: 24%;
+    height: 24%;
+    border-radius: 50%;
+    background: var(--testigo-encendida);
+    box-shadow: var(--testigo-brasa-halo);
+    opacity: 0.9;
+  }
+  & [data-late="lento"] .testigo-brasa { animation: latido 2.4s ease-in-out infinite; }
+
+  /* Buscando: un anillo punteado que late rápido alrededor del disco apagado */
+  & .testigo-anillo {
+    position: absolute;
+    inset: 0;
+    width: calc(var(--testigo-disco) + 18px);
+    height: calc(var(--testigo-disco) + 18px);
+    margin: auto;
+    border: 2px dashed var(--testigo-anillo);
+    border-radius: 50%;
+    animation: latido 0.9s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Conectando: encendida y late rápido */
+  & [data-late="rapido"] .testigo-disco { animation: latido 0.9s ease-in-out infinite; }
+
+  /* Un destello corto solo al encenderse (de conectando a encendida no hay otro: el dibujo es el mismo) */
+  & .testigo-destello {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--luz), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  & [data-luz="encendida"] .testigo-destello { animation: testigo-destello 200ms ease-out; }
+}
+@keyframes testigo-destello {
+  from { opacity: 1; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(1.3); }
+}
+/* En la computadora la luz es más grande y su placa queda algo arriba del centro (a un 40 % del alto). Se fija su borde de
+   arriba: al abrir la lista de puertos crece hacia abajo y la luz no se mueve. 187 px es la mitad de la placa cerrada. */
+@media (min-width: 1024px) {
+  [data-zona="conectar"] { --testigo-t: 116px; --testigo-disco: 64px; }
+  [data-zona="conectar"] > .testigo-mesa { padding-block: max(24px, calc(var(--alto-pagina) * 0.4 - 187px)) 24px; }
+}
+
+/* ================================================================== 4c. La pantalla del monitor serie (Consola.tsx)
+   Un aparato de banco: la pantalla encajada en su marco negro. Sus colores son los --pantalla-* de index.css. El reflejo es
+   parte del vidrio de la pantalla, así que no se desplaza con las líneas. */
+[data-zona="monitor"] {
+  & .mon-marco {
+    padding: 7px;
+    border-radius: var(--pantalla-radio-marco);
+    background: var(--pantalla-marco);
+    box-shadow: var(--pantalla-filo);
+  }
+  & .mon-pantalla {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--pantalla-radio);
+    color: var(--pantalla-tinta);
+    background: var(--pantalla-reflejo), var(--pantalla);
+    box-shadow: var(--pantalla-hundida);
+  }
+  & .mon-estado {
+    color: var(--pantalla-tenue);
+    border-bottom: 1px solid var(--pantalla-raya);
+  }
+  & .mon-tenue { color: var(--pantalla-tenue); }
+
+  & [role="log"] {
+    scrollbar-color: var(--pantalla-raya) transparent;
+    &:focus-visible { outline: 2px solid var(--pantalla-tinta); outline-offset: -4px; border-radius: calc(var(--pantalla-radio) - 1px); }
+    & ::selection { background: var(--pantalla-raya); }
+  }
+  & .mon-linea {
+    &:hover { background: var(--pantalla-marca); }
+    &[data-tipo="envio"] .mon-texto { font-weight: 650; }
+    &[data-tipo="recibe"] .mon-texto { color: var(--pantalla-ok); }
+    &[data-tipo="error"] .mon-texto { color: var(--pantalla-falla); font-weight: 650; }
+    &[data-tipo="evento"] .mon-texto { color: var(--pantalla-alerta); font-weight: 650; }
+  }
+  /* El cuadrito de cada articulación, con el contorno de la tinta de la pantalla */
+  & .mon-texto [aria-hidden="true"] { box-shadow: 0 0 0 1px var(--pantalla-raya); }
+
+  /* La tecla «N nuevas» flota sobre la pantalla: un poco más chica */
+  & .mon-nuevas { position: absolute; right: 18px; bottom: 14px; }
+}
+/* En la computadora los avisos salen arriba a la derecha, justo donde está «Enviar»: en la Consola bajan a la esquina de la
+   pantalla, donde solo tapan líneas. Arriba: 20 de relleno de la placa + 48 de la línea de órdenes + 16 de separación + 8.
+   A la derecha: 20 de relleno + 188 de la columna «Ver solo» + 16 de separación + 8 (Consola.tsx). */
+@media (min-width: 1024px) {
+  :root [data-sonner-toaster].avisos-consola {
+    --offset-top: calc(var(--hueco) + 92px) !important;
+    --offset-right: calc(var(--hueco) + 232px) !important;
+  }
+}
+
+/* ================================================================== 5. Campos, interruptor, enlaces, avisos y PARO */
+:root {
+  /* Lo que se escribe está hundido en la placa */
+  & :is(input, select).campo {
+    background: var(--pozo);
+    box-shadow: var(--sombra-pozo), inset 0 0 0 1px var(--border);
+  }
+  & select.campo {   /* con su propia punta: la del sistema queda pegada al borde */
+    appearance: none;
+    padding-right: 40px;
+    background:
+      linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 22px) 52% / 5px 5px no-repeat,
+      linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 17px) 52% / 5px 5px no-repeat,
+      var(--pozo);
+    & option { color: var(--foreground); background: var(--flota); }
+  }
+  & :is(input, select).campo:disabled { opacity: 0.45; }
+  & :where(input, select, button, a, [tabindex="0"]):focus-visible:where(:not([data-zona="paro"])) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  & [data-zona="paleta"] input:focus-visible { outline: none; }   /* el foco se ve en la fila elegida */
+
+  & [role="switch"] {
+    border-radius: 9px;
+    background: var(--pozo);
+    box-shadow: var(--sombra-pozo), inset 0 0 0 1px var(--border);
+    & > span { border-radius: 6px; background: var(--cara-tecla); box-shadow: var(--filo-tecla), 0 0 0 1px var(--border), 0 1px 3px rgba(0, 0, 0, 0.4); }
+    &[aria-checked="true"] { background: var(--primary); box-shadow: inset 0 0 0 1px var(--primary), var(--derrame); }
+  }
+  /* Los veredictos, como los anunciadores de una cabina: una luz rectangular con su contorno */
+  & .rounded-full.tracking-wide { border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 34%, transparent); }
+  & [data-zona="tarjeta"] a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+  & [data-zona="tarjeta"] a:hover { text-decoration-color: currentColor; }
+
+  /* Los avisos: una placa del mismo tamaño que la de los indicadores, que es la que tapan un momento */
+  & [data-sonner-toast].aviso {
+    padding-right: 52px !important;
+    background: var(--flota) !important;
+    border-radius: var(--r-panel) !important;
+    box-shadow: inset 0 1px 0 var(--luz-media), inset 0 0 0 1px var(--luz-baja), 0 0 0 1px var(--surco), var(--sombra-flota) !important;
+    &[data-type="success"] [data-icon] { color: var(--ok); }
+    &[data-type="warning"] [data-icon] { color: var(--alerta); }
+    &[data-type="error"] [data-icon] { color: var(--falla); }
+    & [data-close-button] {
+      inset: calc(50% - 14px) 12px auto auto;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--foreground) !important;
+      background: none !important;
+      transform: none;
+    }
+    & [data-close-button]:hover { background: var(--muted) !important; }
+  }
+
+  /* El PARO: rojo sólido, sin vidrio, encajado en el riel. Con la paleta abierta queda por encima del velo. */
+  & [data-zona="paro"] > span {
+    box-shadow: var(--encaje);
+    & > span { border-radius: calc(var(--r-aviso) - 3px); }
+  }
+  & [data-zona="paro"]:focus-visible { outline: none; }
+  & [data-zona="paro"]:focus-visible > span { outline: 3px solid var(--foreground); outline-offset: 3px; }
+  &[data-paleta] [data-zona="riel"] {
+    z-index: 51;
+    pointer-events: none;   /* tocar fuera de la paleta la cierra, también aquí */
+    --barniz: linear-gradient(var(--velo), var(--velo));   /* el riel se oscurece como el resto; el PARO no */
+    box-shadow: inset 0 0 0 var(--grueso) var(--velo), var(--sombra);
+    & > :not([data-zona="paro"]) { opacity: 0.45; }
+    & [data-zona="paro"]:enabled { pointer-events: auto; }
+  }
+}
+
+/* ================================================================== 6. La mesa y la lámpara */
+:root .mesa-fondo {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--guia);
+  pointer-events: none;
+}
+/* Sin robot no hay título sobre la mesa: el transportador se ve entero y solo se despeja, suave, detrás de la luz testigo y su palabra */
+:root:has([data-zona="conectar"]) .mesa-fondo { mask: radial-gradient(340px 280px at calc(50% + 60px) calc(40% - 70px), transparent 38%, #000); }
+:root [data-zona="escenario"] {
+  background: var(--pared);
+  /* La lámpara cae sobre el robot y la mesa se pierde en la sombra */
+  &::after { box-shadow: none; background: radial-gradient(64% 84% at 42% 46%, transparent 34%, var(--penumbra)); }
+  &:has([data-zona="plano"])::after { opacity: 0.5; }   /* el dibujo lleva números hasta las esquinas */
+  & :is([data-zona="vista"], [data-zona="estado"], [data-zona="detenido"]) { z-index: 1; }   /* por encima de la penumbra */
+  & [data-zona="estado"] { z-index: 2; }   /* que la sombra del aviso no lo manche */
+}
+
+/* En la computadora la mesa ocupa toda la ventana */
+@media (min-width: 1024px) {
+  :root {
+    & [data-sonner-toaster] { --offset-top: var(--hueco) !important; --offset-right: var(--hueco) !important; --width: 340px !important; }
+    & [data-sonner-toast].aviso { min-height: 62px; }
+    & [data-zona="escenario"] {
+      position: fixed;
+      inset: 0 0 var(--barra, 0px) 0;
+      z-index: 0;
+      border-radius: 0;
+      box-shadow: none;
+      --vista-izquierda: 134px;
+      --vista-derecha: 370px;
+      --vista-abajo: 234px;
+      --vista-arriba: 8px;
+    }
+    & [data-zona="control"] { pointer-events: none; }
+    & [data-zona="control"] > * { pointer-events: auto; }
+    & [data-zona="control"] > :nth-child(2) { grid-column: 2; grid-row: 1; position: relative; z-index: 1; pointer-events: none; }
+    & [data-zona="control"] > :nth-child(2) > * { pointer-events: auto; }
+    & [data-zona="mandos"] { grid-row: 2; z-index: 1; padding-block: 23px 17px; }
+    & [data-zona="vista"] { top: 15px; left: 134px; padding: 11px; }
+    & [data-zona="estado"] { bottom: 249px; left: 134px; }
+    & [data-zona="detenido"] { right: 370px; bottom: 249px; left: 134px; }
+    /* El dibujo plano mide 640 x 440 y lleva un cuadro cada 20: su cuadrícula se pinta aquí, calzada, por toda la ventana */
+    & [data-zona="plano"] svg > defs ~ rect { fill: none; }
+    & [data-zona="plano"] {
+      --c: min((100vw - 504px) / 32, (100vh - var(--barra, 0px) - 264px) / 22);
+      --x: calc(134px + (100vw - 504px) / 2 + var(--c) / 2);
+      --y: calc(15px + (100vh - var(--barra, 0px) - 264px) / 2);
+      --fina: color-mix(in srgb, var(--mesa-linea) 34%, transparent) 1px, transparent 0;
+      --gruesa: color-mix(in srgb, var(--mesa-linea) 70%, transparent) 1px, transparent 0;
+      padding: 15px 370px 249px 134px;
+      background:
+        linear-gradient(90deg, var(--gruesa)) var(--x) 0 / calc(var(--c) * 5) 100%,
+        linear-gradient(var(--gruesa)) 0 calc(var(--y) + var(--c) * 3.6) / 100% calc(var(--c) * 5),
+        linear-gradient(90deg, var(--fina)) var(--x) 0 / var(--c) 100%,
+        linear-gradient(var(--fina)) 0 calc(var(--y) + var(--c) * 0.6) / 100% var(--c),
+        var(--mesa);
+    }
+
+    & [data-zona="riel"] { --foco: 100% 0; --r-tecla: 11px; --grueso: 5px; }
+    & [data-zona="riel"] nav { padding-inline: 10px; }
+    & [data-zona="paro"] > span { margin: 10px; }
+  }
+}
+
+/* En una ventana justa los cuatro relojes, con su bisel, no caben a lo ancho: un poco más chicos */
+@media (min-width: 1024px) and (max-width: 1179.98px) {
+  :root [data-zona="mandos"] {
+    gap: 14px;
+    & > :first-child { width: 196px; }
+    & > :last-child { padding-left: 14px; align-items: center; }
+    & :is([data-slot="ui-dial"], div:has(> [data-zona="pinza"])) { zoom: 0.86; }
+    & [data-slot="ui-dial"] > div + div { font-size: 12.5px; }   /* la letra no se achica con el reloj */
+    & :is([data-slot="ui-dial"], div:has(> [data-zona="pinza"])) > span:last-child { font-size: 14.5px; }
+  }
+}
+
+/* En el celular el riel es una barra pegada abajo */
+@media (max-width: 1023.98px) {
+  :root {
+    & [data-zona="riel"] { --grueso: 0px; --humo: var(--tupido); --desenfoque: 8px; border-radius: 18px 18px 0 0; }   /* la página pasa por debajo */
+    & [data-zona="riel"]::before { border-radius: 18px 18px 0 0; }
+    & [data-zona="vista"] { top: 10px; left: 10px; padding: 8px; }
+    & [data-zona="cabecera"] { padding: 12px 12px 12px 16px; }
+    &:has([data-zona="conectar"]) .mesa-fondo { mask: linear-gradient(transparent 46%, #000 80%); }
+    & [data-zona="mandos"] { padding-inline: 16px; }
+    & [data-slot="ui-dial"] > div + div { width: 138px; margin-top: -13px; }
+  }
+}
+
+/* ================================================================== 7. Respaldos */
+/* El navegador no sabe desenfocar, o solo con -webkit- (Safari 17 y anteriores, que ahí no acepta variables): placas opacas */
+@supports not (backdrop-filter: blur(1px)) {
+  :root, :root.dark {
+    --lejos: var(--panel);
+    --tiras: var(--panel);
+    --cerca: var(--card);
+    --tupido: var(--panel);
+    --canto: var(--panel);
+  }
+}
+/* La persona pidió menos transparencia o más contraste: placas opacas con su borde (y Vidrio.tsx no pone la lente) */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :root.dark {
+    --filtro: none;
+    --lejos: var(--panel);
+    --tiras: var(--panel);
+    --cerca: var(--card);
+    --tupido: var(--panel);
+    --flota: var(--card);
+    --canto: var(--panel);
+    --barniz: linear-gradient(transparent, transparent);
+    --luz: var(--border);
+    --luz-media: var(--border);
+    --luz-baja: var(--border);
+  }
+}
+@media (prefers-contrast: more) {
+  :root, :root.dark {
+    --muted-foreground: var(--foreground);
+    --border: var(--foreground);
+    --linea: var(--foreground);
+    --surco: var(--foreground);
+  }
+}

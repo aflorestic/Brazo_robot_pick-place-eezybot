@@ -1,0 +1,3 @@
+# Posicion objetivo para la PRUEBA FINAL (tecla T en Webots). Unidades: mm, ejes del mundo.
+# x hacia delante, y a la izquierda, z hacia arriba. Cambia la linea de abajo, guarda y pulsa T.
+150 60 90

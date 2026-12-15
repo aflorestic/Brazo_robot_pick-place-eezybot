@@ -1,0 +1,8 @@
+prueba,valor,esperado
+M(q) simétrica: max |M - Mᵀ| / max |M|,9.68168e-17,≈ 0
+M(q) definida positiva: menor autovalor (kg m²),2.31804e-06,> 0
+"τ(q, 0, 0) - G(q): máximo (N m)",0,= 0
+Ṁ - 2C antisimétrica: max |N + Nᵀ| relativo,7.15899e-10,≈ 0
+G(q) - ∂P/∂q: máximo (N m),2.31576e-11,≈ 0
+Caída libre 0.3 s: energía potencial liberada (J),0.066486,referencia
+Caída libre 0.3 s: deriva máxima de energía total (J),6.16243e-10,≪ liberada

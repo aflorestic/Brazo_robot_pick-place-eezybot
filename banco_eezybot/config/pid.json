@@ -1,0 +1,41 @@
+{
+  "_nota": "PID externo de cada articulación. 'cal': [mV1, ángulo1, mV2, ángulo2] del potenciómetro, con el ángulo real en la escala de los diales (BASE 90 al frente, BRAZO 90 vertical, ANTEBRAZO 175 horizontal, estimado). Las ganancias de partida no están ajustadas en el robot real.",
+  "articulaciones": {
+    "BASE": {
+      "cal": [
+        808,
+        45,
+        2378,
+        170
+      ],
+      "kp": 0.5,
+      "ki": 1.5,
+      "kd": 0.0,
+      "tolerancia": 2.0
+    },
+    "BRAZO": {
+      "cal": [
+        1397,
+        90,
+        2409,
+        167
+      ],
+      "kp": 0.5,
+      "ki": 1.5,
+      "kd": 0.0,
+      "tolerancia": 2.0
+    },
+    "ANTEBRAZO": {
+      "cal": [
+        1675,
+        110,
+        2568,
+        180
+      ],
+      "kp": 0.5,
+      "ki": 1.5,
+      "kd": 0.0,
+      "tolerancia": 2.0
+    }
+  }
+}

@@ -1,0 +1,3 @@
+/* La barra del taller no debe tapar el final de la página: se le resta su alto. */
+[data-barra] { --barra: 56px; --alto: calc(100vh - 56px); }
+[data-barra] body { padding-bottom: 56px; }

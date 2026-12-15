@@ -1,0 +1,36 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Node / web ---
+node_modules/
+*.tsbuildinfo
+dist/
+
+# --- Editores ---
+.vscode/
+.idea/
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Office temporales ---
+~$*
+
+# --- Videos (pesados; mejor en Drive o Git LFS) ---
+*.mp4
+*.mov
+
+# --- Copias sueltas ---
+* - copia.*
+
+# --- Webots ---
+robot_webots/worlds/.*.wbproj
+
+# --- Papelera para revisar ---
+_to_delete/

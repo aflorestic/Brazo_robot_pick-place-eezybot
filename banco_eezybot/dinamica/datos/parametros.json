@@ -1,0 +1,171 @@
+{
+  "_nota": "Parámetros del laboratorio de dinámica. Las masas salen del CAD (volumen x densidad x relleno). Cuando pesen las piezas, escriban los gramos en 'masas_medidas_g' y vuelvan a correr: el modelo escala masa e inercia de cada pieza.",
+  "pla": {
+    "densidad_g_cm3": 1.24,
+    "factor_relleno": 0.8,
+    "relleno_por_pieza": {
+      "001": 0.9,
+      "004": 0.65,
+      "005": 0.65,
+      "011": 0.65,
+      "002": 0.95,
+      "003a": 0.95,
+      "003b": 0.95,
+      "003c": 0.95,
+      "006": 0.95,
+      "009a": 0.95,
+      "009b": 0.95,
+      "012": 0.95,
+      "013": 0.95,
+      "014": 0.95,
+      "015": 0.95,
+      "016": 0.95
+    },
+    "_justificacion": "Relleno recomendado por Romero (2018) en el video de armado del EEZYbotARM MK1 (min 2:26-3:28): 90 % para la torre que sostiene los dos servos, 95 % (casi macizo) para las piezas pequeñas y 60-70 % (se usa 65 %) para las piezas grandes. factor_relleno solo se usa para piezas que no estén en la lista. Las masas medidas en balanza reemplazan todo esto."
+  },
+  "masas_medidas_g": {
+    "001": null,
+    "002": null,
+    "003a": null,
+    "003b": null,
+    "003c": null,
+    "004": null,
+    "005": null,
+    "006": null,
+    "009a": null,
+    "009b": null,
+    "011": null,
+    "012": null,
+    "013": null,
+    "014": null,
+    "015": null,
+    "016": null,
+    "servo_brazo": null,
+    "servo_antebrazo": null,
+    "servo_gripper": null
+  },
+  "servo": {
+    "modelo": "TowerPro SG90",
+    "masa_g": 9.0,
+    "caja_mm": [
+      22.2,
+      11.8,
+      31.0
+    ],
+    "torque_parada_kgfcm": 1.8,
+    "tension_v": 4.8,
+    "velocidad_s_60grados": 0.1
+  },
+  "carga_util_g": [
+    0,
+    20
+  ],
+  "configuraciones": {
+    "A": {
+      "descripcion": "Reposo (postura del ensamblaje de Onshape)",
+      "q_grados": [
+        0,
+        72,
+        -5.006,
+        0
+      ]
+    },
+    "B": {
+      "descripcion": "Brazo extendido hacia delante (máximo alcance horizontal)",
+      "q_grados": [
+        45,
+        40,
+        0,
+        0
+      ]
+    },
+    "C": {
+      "descripcion": "Brazo recogido y elevado",
+      "q_grados": [
+        -45,
+        110,
+        20,
+        10
+      ]
+    }
+  },
+  "trayectoria": {
+    "_nota": "Grados de articulación del modelo: q1 base, q2 = alfa (brazo 004 respecto a la horizontal), q3 = beta (brazo 005 respecto a la horizontal; lo mueve el servo del antebrazo), q4 = dedo de la pinza.",
+    "q0_grados": [
+      -45,
+      60,
+      -40,
+      0
+    ],
+    "qf_grados": [
+      45,
+      100,
+      10,
+      20
+    ],
+    "duraciones_s": [
+      3.0,
+      1.5
+    ],
+    "paso_s": 0.02
+  },
+  "limites_grados": {
+    "q1": [
+      -110,
+      110
+    ],
+    "q2": [
+      35,
+      125
+    ],
+    "q3": [
+      -75,
+      35
+    ],
+    "q3_menos_q2": [
+      -160,
+      -10
+    ],
+    "q4": [
+      -3,
+      25
+    ]
+  },
+  "servo_a_articulacion": {
+    "_nota": "q_articulacion = signo * (grados_servo - servo_en_cero). SUPUESTO hasta la Actividad 7: allí calibrar.py lo ajusta con el transportador y lo guarda en lab/calibracion_lab.json. BRAZO con signo -1 y cero en 162 (antes 1 y 18) desde el 9 dic 2026: en el robot real el servo del brazo gira al revés de lo supuesto; con el servo en 90 da el mismo q.",
+    "BASE": {
+      "signo": 1,
+      "servo_en_cero": 90
+    },
+    "BRAZO": {
+      "signo": -1,
+      "servo_en_cero": 162
+    },
+    "ANTEBRAZO": {
+      "signo": 1,
+      "servo_en_cero": 155
+    },
+    "GRIPPER": {
+      "signo": 1,
+      "servo_en_cero": 0
+    }
+  },
+  "limites_servo_grados": {
+    "BASE": [
+      0,
+      180
+    ],
+    "BRAZO": [
+      30,
+      150
+    ],
+    "ANTEBRAZO": [
+      30,
+      180
+    ],
+    "GRIPPER": [
+      0,
+      60
+    ]
+  }
+}
