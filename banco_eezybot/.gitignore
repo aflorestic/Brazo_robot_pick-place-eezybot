@@ -2,3 +2,4 @@
 __pycache__/
 .pytest_cache/
 interfaz/node_modules/
+dinamica/resultados/ejemplo_sintetico/
