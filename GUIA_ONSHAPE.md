@@ -1,4 +1,4 @@
-# Robot 2 – EEZYbotARM MK1 en Onshape
+# EEZYbotARM MK1 en Onshape
 
 Diseño original: **daGHIZmo** – https://www.thingiverse.com/thing:1015238
 Licencia: Creative Commons BY-NC (citar al autor, sin uso comercial).
@@ -6,11 +6,11 @@ Licencia: Creative Commons BY-NC (citar al autor, sin uso comercial).
 **Documento en Onshape:** https://cad.onshape.com/documents/d0921c572f201bc8f2d44c04
 (*Ensamblaje 1* ya tiene el brazo **armado en su posición**: 17 piezas, incluidas 3 bielas 003 y 2 placas 009; sin el soporte 018, que no es parte del brazo. Faltan solo los mates si quieres que se mueva — Paso 4 en adelante).
 
-## Contenido de la carpeta
+## Archivos
 
-- `stl/` – 17 piezas para importar a Onshape (unidades: **milímetros**)
-- `imagenes/` – foto de cada pieza y del robot armado (`EZYbotARM_01.png`)
-- `README.txt`, `LICENSE.txt` – textos originales del autor
+- `stl_3d/stl/` – 17 piezas para importar a Onshape (unidades: **milímetros**)
+- `stl_3d/brazo_completo/vista_completo.png` – vista del robot armado
+- `stl_3d/thingiverse_original.txt`, `LICENSE.txt` – textos originales del autor
 
 ## Lista de piezas
 
@@ -41,12 +41,12 @@ Hardware real: 4 micro servos SG90/MG90S, tornillos y tuercas (ver instrucciones
 ## Paso 1 – Crear el documento
 
 1. Entra a https://cad.onshape.com e inicia sesión (cuenta educativa gratis).
-2. **Create → Document** → nombre: `robot_2`.
+2. **Create → Document** → nombre: `eezybotarm`.
 
 ## Paso 2 – Importar las piezas
 
 1. Abajo a la izquierda: **+ → Import…**
-2. Selecciona los 17 archivos de `robot_2/stl/` (Ctrl+A).
+2. Selecciona las 17 piezas `EBA_01.00.*.STL` de `stl_3d/stl/`.
 3. Unidades: **Millimeter**. Deja marcado *Create a new Part Studio for each file*.
 4. Renombra cada pestaña con el nombre corto (base, plato, torre, brazo_principal…).
 
@@ -68,7 +68,7 @@ Como son mallas, Onshape a veces no detecta el centro de los agujeros. Para cada
 
 ## Paso 5 – Uniones (mates)
 
-Mira `imagenes/EZYbotARM_01.png` como referencia.
+Mira `stl_3d/brazo_completo/vista_completo.png` como referencia.
 
 | Unión | Piezas | Mate | Movimiento |
 |---|---|---|---|
@@ -96,5 +96,5 @@ Clic derecho sobre un mate Revolute → **Animate** → define el rango (por eje
 
 ## Paso 7 – Exportar para imprimir
 
-Las piezas ya son STL: se imprimen directo desde `robot_2/stl/`.
+Las piezas ya son STL: se imprimen directo desde `stl_3d/stl/`.
 PLA, capa 0.2 mm, relleno 20–30 %. Total aproximado: 100–130 g sin la rampa.
