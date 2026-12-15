@@ -9,12 +9,14 @@ import pytest
 from eezybot.banco import reporte
 from eezybot.web import Servicio, crear_servidor
 
+from .conftest import CALIBRACION_PRUEBAS
+
 
 @pytest.fixture
 def web(tmp_path, monkeypatch):
     monkeypatch.setattr(reporte, "CARPETA_REPORTES", tmp_path / "reportes")
     config = tmp_path / "calibracion.json"
-    config.write_text((reporte.RAIZ / "config" / "calibracion.json").read_text(encoding="utf-8"), encoding="utf-8")
+    config.write_text(CALIBRACION_PRUEBAS.read_text(encoding="utf-8"), encoding="utf-8")
     servicio = Servicio(config)
     servidor = crear_servidor(servicio, "127.0.0.1", 0)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()

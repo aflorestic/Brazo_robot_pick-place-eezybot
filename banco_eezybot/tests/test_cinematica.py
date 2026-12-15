@@ -1,6 +1,6 @@
 """Cinemática directa e inversa (eezybot/cinematica.py), su comando en la CLI y su ruta en la web.
 
-Los valores esperados salen de GEOMETRIA y de calibracion.json, no de números fijos: si se recalibra el
+Los valores esperados salen de GEOMETRIA y de la calibración de pruebas, no de números fijos: si se recalibra el
 brazo (como pide la guía), los tests siguen valiendo.
 """
 import io

@@ -38,7 +38,7 @@ TICK_S = 0.02
 CORRECCION_MAX = 15.0            # °
 INTEGRAL_MAX = 5.0               # ° s
 FILTRO_D = 0.4
-ANT_MIN, ANT_MAX = 80.0, 180.0   # ° de servo
+ANT_MIN, ANT_MAX = 110.0, 180.0  # ° de servo (config/calibracion.json)
 CODO_MIN, CODO_MAX = 210.0, 327.0  # ° de antebrazo + brazo (la suma: los servos del hombro giran opuestos)
 COLA_S = 3.0                     # sigue corrigiendo este tiempo después de llegar
 

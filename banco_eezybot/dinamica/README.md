@@ -72,9 +72,9 @@ Ejemplo: `PID 1 1 0.02 303 80 703 180`. Los cuatro últimos números son inventa
 `python -m dinamica pid` cuando ya existe la calibración de la Actividad 7, y muestra la orden lista para copiar.
 
 - Solo corrige durante `TRAY` y hasta 3 s después de llegar. Después el servo se queda con la última orden.
-- La corrección nunca pasa de 15°. La orden nunca sale de los límites del antebrazo (80 a 180) ni del codo
+- La corrección nunca pasa de 15°. La orden nunca sale de los límites del antebrazo (110 a 180) ni del codo
   (antebrazo − brazo entre 10 y 122), los mismos de `config/calibracion.json`. Con el PID encendido, `MOVE` y `TRAY`
-  también rechazan un antebrazo fuera de 80 a 180. El codo lo exigen siempre.
+  también rechazan un antebrazo fuera de 110 a 180. El codo lo exigen siempre.
 - Cualquier byte que llegue durante el movimiento lo detiene y suelta los servos, igual que sin PID.
 - Si el sensor del antebrazo da una lectura imposible, suelta los cuatro servos y responde `ERR SENSOR <lectura>`. Es imposible si está
   pegada a 0 o al tope (1023 en el UNO, 4096 mV en el ESP8266), si el ADS1115 no contesta (`ERR SENSOR -1`), si el ángulo queda fuera del recorrido, si salta más de 15° en 20 ms o si está lejos de lo

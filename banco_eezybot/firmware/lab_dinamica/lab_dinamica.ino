@@ -31,9 +31,9 @@
 
   PID del antebrazo (solo durante TRAY): cada 20 ms lee el potenciómetro del antebrazo y manda
       orden = referencia + kp*error + ki*integral + kd*derivada
-  La corrección nunca pasa de 15 grados y la orden nunca sale de los límites del antebrazo (80 a 180) ni del
+  La corrección nunca pasa de 15 grados y la orden nunca sale de los límites del antebrazo (110 a 180) ni del
   codo (antebrazo + brazo entre 210 y 327), los de config/calibracion.json. Con el PID encendido, MOVE y
-  TRAY también rechazan destinos con el antebrazo fuera de 80 a 180, la línea D trae al final la orden
+  TRAY también rechazan destinos con el antebrazo fuera de 110 a 180, la línea D trae al final la orden
   del antebrazo y TRAY sigue corrigiendo 3 s después de llegar. Si el sensor da una lectura imposible,
   suelta los servos y responde "ERR SENSOR <adc>" (-1: el ADS1115 no contestó). Probado solo en
   simulación: python -m dinamica pid
@@ -91,7 +91,7 @@ const float KP_MAX = 5, KI_MAX = 5, KD_MAX = 0.1;  // ganancias más altas hacen
 const float PID_CORRECCION_MAX = 15.0;             // grados: lo más que se aparta de la referencia
 const float PID_INTEGRAL_MAX = 5.0;                // grados·s
 const float PID_FILTRO_D = 0.4;                    // 1 = derivada sin filtrar
-const float PID_ANT_MIN = 80, PID_ANT_MAX = 180;   // límites del antebrazo
+const float PID_ANT_MIN = 110, PID_ANT_MAX = 180;  // límites del antebrazo (config/calibracion.json)
 const float CODO_MIN = 210, CODO_MAX = 327;        // límites de antebrazo + brazo: es la suma (desde la 1.3)
                                                    // porque los servos del hombro giran en sentidos opuestos
 const unsigned long PID_COLA_MS = 3000;            // sigue corrigiendo este tiempo después de llegar
@@ -285,7 +285,7 @@ float pidOrden(float ref, float medido, float brazo) {
   return constrain(orden, lo, hi);
 }
 
-// El codo se revisa siempre; el antebrazo de 80 a 180, solo con el PID encendido.
+// El codo se revisa siempre; el antebrazo de 110 a 180, solo con el PID encendido.
 bool enLimitesCodo(const float *q) {
   float codo = q[ANTEBRAZO] + q[BRAZO];
   if (pidActivo && (q[ANTEBRAZO] < PID_ANT_MIN || q[ANTEBRAZO] > PID_ANT_MAX)) {

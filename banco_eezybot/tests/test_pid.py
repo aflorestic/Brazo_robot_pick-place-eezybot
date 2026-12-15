@@ -156,15 +156,15 @@ def test_respeta_el_limite_del_antebrazo(robot):
 
 
 def test_respeta_el_limite_inferior_del_antebrazo(robot):
-    filas = _ordenes_pid(robot, (90, 140, 85, 0), (90, 140, 85, 0), -15)
-    assert min(f[7] for f in filas) == pytest.approx(80, abs=0.01)
+    filas = _ordenes_pid(robot, (90, 140, 115, 0), (90, 140, 115, 0), -15)
+    assert min(f[7] for f in filas) == pytest.approx(P.ANT_MIN, abs=0.01)
 
 
 def test_respeta_el_codo_cerrado(robot):
     # el brazo baja de 95 a 92 con el antebrazo en 120: la suma baja a 212 y el PID querría 15° menos
     filas = _ordenes_pid(robot, (90, 95, 120, 0), (90, 92, 120, 0), -15)
     assert min(f[7] + f[2] for f in filas) == pytest.approx(210, abs=0.02)
-    assert all(f[7] >= max(80, 210 - f[2]) - 0.02 for f in filas)
+    assert all(f[7] >= max(P.ANT_MIN, 210 - f[2]) - 0.02 for f in filas)
 
 
 def test_respeta_el_codo_abierto(robot):
@@ -173,7 +173,7 @@ def test_respeta_el_codo_abierto(robot):
 
 
 @pytest.mark.parametrize("destino, error", [
-    ("90 90 75 0", "ERR LIMIT 3 80 180"), ("90 90 185 0", "ERR LIMIT 3 30 180"),
+    ("90 90 75 0", "ERR LIMIT 3 110 180"), ("90 90 185 0", "ERR LIMIT 3 30 180"),
     ("90 90 115 0", "ERR LIMIT CODO 210 327"), ("90 150 180 0", "ERR LIMIT CODO 210 327"),
 ])
 def test_con_pid_rechaza_destinos_fuera_de_limites_sin_moverse(robot, destino, error):
@@ -234,7 +234,7 @@ def test_lectura_imposible_suelta_los_servos(robot, lectura):
     assert ultimo <= falla_en + 1                  # ni un pulso más después de la lectura mala
 
 
-@pytest.mark.parametrize("ref, por_ciclo, limite", [(175, 1, 200), (120, -1, 80)], ids=["fuera del recorrido", "lejos de lo pedido"])
+@pytest.mark.parametrize("ref, por_ciclo, limite", [(175, 1, 200), (150, -1, 110)], ids=["fuera del recorrido", "lejos de lo pedido"])
 def test_sensor_que_se_va_de_a_poco_suelta(robot, ref, por_ciclo, limite):
     """Sin saltos: la lectura se aleja 1° por ciclo, como un potenciómetro que patina."""
     assert robot.orden(MEJOR) == ["OK"]
@@ -247,13 +247,13 @@ def test_sensor_que_se_va_de_a_poco_suelta(robot, ref, por_ciclo, limite):
 
 
 def test_cable_cortado_aunque_parezca_un_angulo_posible(robot):
-    """Con una calibración donde ADC 0 es 80°, un cable cortado parecería un ángulo normal."""
-    robot.sensor = lambda: round((robot.planta.real - 80) * 10)
-    robot.orden("MOVE 90 140 85 0")
-    assert robot.orden("PID 1 1 0 0 80 1000 180") == ["OK"]
+    """Con una calibración donde ADC 0 es 110°, un cable cortado parecería un ángulo normal."""
+    robot.sensor = lambda: round((robot.planta.real - 110) * 10)
+    robot.orden("MOVE 90 140 115 0")
+    assert robot.orden("PID 1 1 0 0 110 700 180") == ["OK"]
     corte = robot.placa.ahora_ms + 1300
     robot.fallo = lambda t: 0 if t > corte else None
-    salida, filas = robot.tray((90, 140, 85, 0), (90, 140, 85, 0))
+    salida, filas = robot.tray((90, 140, 115, 0), (90, 140, 115, 0))
     assert salida[-1] == "ERR SENSOR 0" and filas and not robot.placa.sujetos
 
 
@@ -367,13 +367,13 @@ def test_el_firmware_hace_lo_mismo_que_la_simulacion(lib, ganancias):
 
 def test_pid_de_python_respeta_los_limites():
     for brazo in (30, 60, 90, 120, 150):
-        for ref in range(80, 181, 10):
+        for ref in range(int(P.ANT_MIN), 181, 10):
             for lejos in (-30, 30):
                 pid = P.Pid(5, 5, 0.1)
                 for _ in range(100):
                     o = pid.orden(ref, ref + lejos, brazo)
-                assert max(80, 210 - brazo) <= o <= min(180, 327 - brazo)
-                if max(80, 210 - brazo) <= ref <= min(180, 327 - brazo):
+                assert max(P.ANT_MIN, 210 - brazo) <= o <= min(180, 327 - brazo)
+                if max(P.ANT_MIN, 210 - brazo) <= ref <= min(180, 327 - brazo):
                     assert abs(o - ref) <= 15
 
 
