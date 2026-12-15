@@ -20,11 +20,7 @@ firmware/eezybot_fw/eezybot_fw.ino   límites · movimiento suave · STOP · wat
 ```
 
 > **¿Primera vez?** Lee [INICIO_RAPIDO.md](INICIO_RAPIDO.md): instalar con doble clic (`instalar.command` en Mac,
-> `instalar.bat` en Windows) y abrir el banco con `iniciar` o `iniciar-simulador`. Para pasarle
-> el proyecto a otra persona: `./empaquetar.sh`.
->
-> **¿Te pasaron el proyecto?** Empieza por [PARA_ALEX.md](PARA_ALEX.md) (cómo vamos y qué falta, incluido el PID del
-> curso) y responde [PREGUNTAS_PARA_ALEX.md](PREGUNTAS_PARA_ALEX.md).
+> `instalar.bat` en Windows) y abrir el banco con `iniciar` o `iniciar-simulador`.
 
 ## 1. Instalar
 
@@ -311,12 +307,9 @@ Si borras `eezybot/web/app/`, el servidor vuelve a la interfaz clásica de `eezy
 
 ## Pendiente
 
-La lista completa está en [PARA_ALEX.md](PARA_ALEX.md).
-
 - **PID del antebrazo** (lo exige el curso): hecho y probado solo en simulación, para Arduino UNO
   (`firmware/lab_dinamica/`). Falta decidir la placa, pasarlo al ESP8266 + PCA9685 si es esa, y montar el sensor
-  (potenciómetro interno del servo con 220 kΩ a A0; ver [dinamica/README.md](dinamica/README.md) y
-  `dinamica/guia_potenciometro/`).
+  (potenciómetro interno del servo con 220 kΩ a A0; ver [dinamica/README.md](dinamica/README.md)).
 - Probar con el ESP8266 y el brazo reales, y calibrar.
 - Medir la base con regla y comprobar el sentido de giro de los servos.
 - Sensor de corriente INA219 para detectar servos trabados sin depender de la vista.

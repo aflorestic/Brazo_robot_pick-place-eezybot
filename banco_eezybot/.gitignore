@@ -2,4 +2,3 @@
 __pycache__/
 .pytest_cache/
 interfaz/node_modules/
-compartir/*.zip

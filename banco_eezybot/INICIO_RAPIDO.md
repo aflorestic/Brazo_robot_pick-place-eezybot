@@ -3,8 +3,6 @@
 Software para hacer las pruebas de funcionamiento del brazo EEZYbotARM MK1 desde tu laptop.
 Funciona en **Mac**, **Windows** y **Linux**, y no necesita internet una vez instalado.
 
-> ¿Te pasaron el proyecto? Lee primero [PARA_ALEX.md](PARA_ALEX.md): dice cómo vamos y qué falta.
-
 ## 1. Lo que necesitas instalar (una sola vez)
 
 1. **Python 3.9 o más nuevo**: <https://www.python.org/downloads/>
