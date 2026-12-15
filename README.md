@@ -2,7 +2,9 @@
 
 Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZmo, CC BY-NC) con banco de pruebas, PID externo con potenciómetros leídos por un ADS1115, simulación en Webots y modelos 3D.
 
-![El brazo en la simulación de Webots, llevando el cubo de un pedestal al otro](robot_webots/capturas/2_transporte.jpg)
+![Interfaz web del banco de pruebas, página Control: maqueta 3D del brazo, diales, telemetría, ir a un punto y pick & place automático](banco_eezybot/capturas/interfaz_control.jpg)
+
+*Interfaz web del banco de pruebas (página Control), aquí conectada al robot simulado.*
 
 **Video demostrativo:** [video.mp4](video.mp4) · **Póster:** [poster_A0.pdf](poster_A0.pdf)
 
@@ -32,6 +34,8 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
    [INICIO_RAPIDO.md](banco_eezybot/INICIO_RAPIDO.md).
 2. **Simulación en Webots:** abre `robot_webots/worlds/eezybotarm.wbt` en Webots R2025a y pulsa Play. Los
    controles están en el [README de Webots](robot_webots/README.md).
+
+   ![El brazo en la simulación de Webots, llevando el cubo de un pedestal al otro](robot_webots/capturas/2_transporte.jpg)
 
 ## Archivos grandes (Git LFS)
 
