@@ -5,7 +5,6 @@
 *.3mf filter=lfs diff=lfs merge=lfs -text
 *.docx filter=lfs diff=lfs merge=lfs -text
 *.pdf filter=lfs diff=lfs merge=lfs -text
-*.mp4 filter=lfs diff=lfs merge=lfs -text
 
 # Para las estadísticas de lenguajes de GitHub: la interfaz compilada y Three.js copiado no son código del proyecto
 banco_eezybot/eezybot/web/app/** linguist-generated
