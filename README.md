@@ -17,7 +17,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
   </tr>
 </table>
 
-**Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/POSTER_EXPOSICiON.pdf) · [instrucciones de ensamblaje](Docs/Instrucciones.md)
+**Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/POSTER_EXPOSICiON.pdf) · [instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md)
 
 ## Integrantes del proyecto
 
@@ -34,37 +34,74 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 | [`stl_3d/`](stl_3d/) | STL originales, piezas reparadas, ensamblaje completo y medidas de las piezas. Los OBJ que usa la simulación están en `robot_webots/meshes/`. |
 | [`sistema_interfaz_eezybot/`](sistema_interfaz_eezybot/) | Sistema de pruebas con interfaz web: paquete Python `eezybot`, interfaz React, simulador del robot, laboratorio de dinámica, configuración y tests. Ver su [README](sistema_interfaz_eezybot/README.md) e [INICIO_RAPIDO](sistema_interfaz_eezybot/INICIO_RAPIDO.md). |
 | [`Firmware/`](Firmware/) | Firmware del ESP8266 (PCA9685 + ADS1115): `eezybot_fw` (banco de pruebas y PID de las tres articulaciones) y `lab_dinamica` (laboratorio de dinámica). |
-| [`Docs/`](Docs/) | [Instrucciones de ensamblaje](Docs/Instrucciones.md) (material y modificaciones), [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) (este robot y su PID), [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) (diseño y simulación de la primera unidad) y [póster](Docs/POSTER_EXPOSICiON.pdf). |
+| [`Docs/`](Docs/) | [Instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md) con diagrama de conexiones, [documentación del proyecto](Docs/Instrucciones.md) (material y modificaciones), [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) (este robot y su PID), [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) (diseño y simulación de la primera unidad) y [póster](Docs/POSTER_EXPOSICiON.pdf). |
 | [`Videos/`](Videos/) | [Demo de pick and place](Videos/01_demo_pick_and_place.mp4) con subtítulos ([también en .srt](Videos/01_demo_pick_and_place.srt)) y [pick and place en la mesa](Videos/02_pick_and_place_en_mesa.mp4). |
 | [`robot_webots/`](robot_webots/) | Simulación en Webots (`worlds/eezybotarm.wbt`), controlador, scripts de MATLAB (DH, Jacobiano, trayectorias) y figuras de análisis. Ver su [README](robot_webots/README.md). |
 | [`GUIA_ONSHAPE.md`](GUIA_ONSHAPE.md) | Guía del ensamblaje en Onshape. |
 
-## Materiales
+## Cómo replicarlo
 
-| Material | Función / Uso |
-|---|---|
-| **Estructura en PLA** | Piezas del brazo EEZYbotARM MK1 (4 grados de libertad) impresas en 3D. |
-| **4 servomotores** | Actuadores para base, brazo, antebrazo y pinza (con lectura del potenciómetro interno en las tres articulaciones principales). |
-| **NodeMCU ESP8266** | Microcontrolador principal; ejecuta el firmware, los límites de seguridad, el *watchdog* y el control PID externo cada 20 ms. |
-| **PCA9685** | Módulo controlador PWM de 16 canales (50 Hz) por I²C para controlar los 4 servos. |
-| **ADS1115** | Conversor ADC de 16 bits por I²C (`0x48`) que lee el potenciómetro interno de tres servos para medir su ángulo real. |
-| **Fuente de 5 V** | Alimentación externa dedicada exclusivamente para los servomotores. |
-| **Protoboard y cables Dupont** | Montaje e interconexión del circuito (bus I²C en pines `D2` y `D1`). |
-| **Software (C++, Python y React)** | Firmware de la placa, servidor/simulador en Python e interfaz web 3D en React (software libre). |
-
-## Arquitectura y conexiones
-
-### Arquitectura del sistema
+### Arquitectura
 
 <p align="center">
   <img src="Docs/imagenes/arquitectura.png" alt="Arquitectura del sistema: PC con interfaz web, NodeMCU ESP8266, PCA9685, ADS1115 y 4 servos" width="650">
 </p>
 
-### Diagrama de conexiones
+### Materiales
 
-<p align="center">
-  <img src="Docs/imagenes/conexion.png" alt="Diagrama de conexiones entre NodeMCU ESP8266, PCA9685, ADS1115, servos y fuente de 5 V" width="650">
-</p>
+| Cantidad | Componente | Uso |
+|---|---|---|
+| 1 | NodeMCU ESP8266 con cable micro USB de datos | Controlador: firmware, límites y PID |
+| 1 | Módulo PCA9685 (16 canales, I2C) | Pulsos de los cuatro servos |
+| 1 | Módulo ADS1115 (ADC de 16 bits, I2C) | Lee los potenciómetros de tres servos |
+| 1 | Servo MG996R | Base |
+| 2 | Servo MG90S | Brazo y antebrazo |
+| 1 | Servo SG90 | Pinza |
+| 1 | Fuente externa de 5 V, de 4 a 5 A | Solo para los servos |
+| 1 | Capacitor electrolítico de 470 a 1000 µF | Línea de los servos |
+| – | Protoboard, cables Dupont y cable delgado | Conexiones y cables de los potenciómetros |
+| – | Tornillos M3 con tuerca | Articulaciones |
+| 1 juego | Piezas impresas en PLA ([lista](Docs/Instructivo_ensamblaje.md#1-imprimir-las-piezas)) | Estructura |
+
+**Herramientas:** destornillador, cautín y estaño, y multímetro.
+**Programas:** [Python 3.9 o más nuevo](https://www.python.org/downloads/) y [Arduino IDE](https://www.arduino.cc/en/software) con el soporte para ESP8266. En Windows, el driver CP210x o CH340, según el chip USB de la placa.
+
+### Pasos
+
+1. **Imprimir y armar.** Sigue el [instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md): piezas y cantidades,
+   cómo sacar el cable de los potenciómetros y cómo montar la base, la torre, el codo y la pinza.
+2. **Conectar.** Los servos van a los canales 0 a 3 del PCA9685 y los potenciómetros a A0, A1 y A2 del ADS1115, los dos
+   en el bus I2C de la NodeMCU (D2 = SDA, D1 = SCL). La tabla completa está en el
+   [paso 8 del instructivo](Docs/Instructivo_ensamblaje.md#8-conectar-la-electrónica).
+
+   ![Diagrama de conexiones entre la NodeMCU, el ADS1115, el PCA9685, la fuente de 5 V y los cuatro servos](Docs/imagenes/conexiones.png)
+
+3. **Cargar el firmware.** Abre `Firmware/eezybot_fw/eezybot_fw.ino` en el Arduino IDE, elige la placa
+   *NodeMCU 1.0 (ESP-12E Module)* y su puerto, y pulsa **Subir**. En el Monitor Serie, a 115200 baudios, debe aparecer
+   `READY EEZYBOT-FW 0.4`. Después cierra el Monitor Serie: el puerto solo admite un programa a la vez.
+4. **Instalar y abrir la interfaz.** En `sistema_interfaz_eezybot/`, doble clic en `instalar.command` (Mac) o
+   `instalar.bat` (Windows), y después en `iniciar.command` o `iniciar.bat`. Se abre el navegador en
+   `http://127.0.0.1:8765`; pulsa la tecla de conectar cuando la luz testigo encuentre la placa.
+5. **Calibrar.** La placa arranca con los servos sueltos: deja el brazo cerca de su posición de reposo y pulsa
+   **Reactivar**. En **Calibración**, busca en pasos chicos los límites de cada articulación y guárdalos. En **PID**, usa
+   **Calibración automática** en la base, el brazo y el antebrazo.
+6. **Usar.** En **Control**, mueve el brazo con los diales. Para el pick and place automático, lleva la pinza al
+   objeto y pulsa **Fijar A aquí**, llévala al destino y pulsa **Fijar B aquí**, elige **Solo A → B** o **Ida y vuelta**
+   y pulsa **Iniciar**. La tecla roja **Paro** (o Esc) suelta los servos al instante.
+
+Todos los comandos y opciones están en el [README del sistema](sistema_interfaz_eezybot/README.md).
+
+### Problemas frecuentes
+
+| Problema | Qué revisar |
+|---|---|
+| La placa no aparece en la lista | El cable solo carga y no transmite datos, o en Windows falta el driver CP210x o CH340. |
+| «Puerto ocupado» al subir o al conectar | Cierra el Monitor Serie del Arduino IDE o la otra ventana de la interfaz. |
+| La placa se reinicia al mover el brazo | Caída de voltaje: fuente de 4 a 5 A, tierra común y el capacitor junto a la bornera. |
+| Al mover una articulación se mueve otra | El servo está en otro canal: cambia `CANALES` en el firmware y vuelve a subirlo. |
+| El brazo se suelta solo | Es el watchdog: si la interfaz deja de hablar con la placa 2 s, suelta los servos. Pulsa **Reactivar**. |
+| Un movimiento responde `ERR LIMIT` | El ángulo está fuera de los límites o del límite del codo: calibra, no quites la validación. |
+| El PID no se enciende | El sensor marca a más de 10° del servo: repite la calibración automática de esa articulación. |
 
 ## Probarlo sin el robot
 

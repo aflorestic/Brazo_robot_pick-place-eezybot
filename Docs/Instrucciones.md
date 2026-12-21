@@ -10,6 +10,9 @@ Para el proceso de ensamblado del brazo robótico se tomó como referencia el si
 
 > Haz clic en la imagen para reproducir el video de ensamblado en YouTube.
 
+El paso a paso de este robot, con su base para el MG996R, los potenciómetros y las conexiones, está en el
+[instructivo de ensamblaje](./Instructivo_ensamblaje.md).
+
 ## 2. Material de impresión 3D
 
 Las piezas estructurales del brazo robótico fueron fabricadas mediante impresión 3D.
