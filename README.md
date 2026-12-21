@@ -12,7 +12,7 @@
 
 Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZmo, CC BY-NC) con banco de pruebas, PID externo con potenciómetros leídos por un ADS1115, simulación en Webots y modelos 3D.
 
-https://github.com/user-attachments/assets/c604d40b-44cf-4909-a464-d91ba5b29b1e
+https://github.com/user-attachments/assets/0603205f-9798-48a6-b874-1ce002b9d2dd
 
 <p align="center"><sub>El robot real haciendo pick and place, controlado desde la interfaz web. Original en alta calidad y subtítulos en <a href="Videos/">Videos/</a>.</sub></p>
 
