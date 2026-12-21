@@ -22,7 +22,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 ## Integrantes del proyecto
 
 - Alex Javier Flores Ticona
-- Pablo Samuel Aquima Ibañez
+- Samuel Pablo Aquima Ibañez
 - Breyan Yerson Huisa Condori
 - Alexis Sebastian Flores Ccalli
 - Diana Carolina Espinoza Yufra
