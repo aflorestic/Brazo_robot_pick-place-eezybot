@@ -52,6 +52,20 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 | **Protoboard y cables Dupont** | Montaje e interconexión del circuito (bus I²C en pines `D2` y `D1`). |
 | **Software (C++, Python y React)** | Firmware de la placa, servidor/simulador en Python e interfaz web 3D en React (software libre). |
 
+## Arquitectura y conexiones
+
+### Arquitectura del sistema
+
+<p align="center">
+  <img src="Docs/imagenes/arquitectura.png" alt="Arquitectura del sistema: PC con interfaz web, NodeMCU ESP8266, PCA9685, ADS1115 y 4 servos" width="650">
+</p>
+
+### Diagrama de conexiones
+
+<p align="center">
+  <img src="Docs/imagenes/conexion.png" alt="Diagrama de conexiones entre NodeMCU ESP8266, PCA9685, ADS1115, servos y fuente de 5 V" width="650">
+</p>
+
 ## Probarlo sin el robot
 
 1. **Banco de pruebas con el robot simulado:** en `sistema_interfaz_eezybot/`, doble clic en `instalar.command` (Mac) o
