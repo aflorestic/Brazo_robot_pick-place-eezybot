@@ -39,6 +39,19 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 | [`robot_webots/`](robot_webots/) | Simulación en Webots (`worlds/eezybotarm.wbt`), controlador, scripts de MATLAB (DH, Jacobiano, trayectorias) y figuras de análisis. Ver su [README](robot_webots/README.md). |
 | [`GUIA_ONSHAPE.md`](GUIA_ONSHAPE.md) | Guía del ensamblaje en Onshape. |
 
+## Materiales
+
+| Material | Función / Uso |
+|---|---|
+| **Estructura en PLA** | Piezas del brazo EEZYbotARM MK1 (4 grados de libertad) impresas en 3D. |
+| **4 servomotores** | Actuadores para base, brazo, antebrazo y pinza (con lectura del potenciómetro interno en las tres articulaciones principales). |
+| **NodeMCU ESP8266** | Microcontrolador principal; ejecuta el firmware, los límites de seguridad, el *watchdog* y el control PID externo cada 20 ms. |
+| **PCA9685** | Módulo controlador PWM de 16 canales (50 Hz) por I²C para controlar los 4 servos. |
+| **ADS1115** | Conversor ADC de 16 bits por I²C (`0x48`) que lee el potenciómetro interno de tres servos para medir su ángulo real. |
+| **Fuente de 5 V** | Alimentación externa dedicada exclusivamente para los servomotores. |
+| **Protoboard y cables Dupont** | Montaje e interconexión del circuito (bus I²C en pines `D2` y `D1`). |
+| **Software (C++, Python y React)** | Firmware de la placa, servidor/simulador en Python e interfaz web 3D en React (software libre). |
+
 ## Probarlo sin el robot
 
 1. **Banco de pruebas con el robot simulado:** en `sistema_interfaz_eezybot/`, doble clic en `instalar.command` (Mac) o
