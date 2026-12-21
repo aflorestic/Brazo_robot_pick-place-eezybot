@@ -53,14 +53,20 @@ Esta modificación tuvo como finalidad:
 
 En esta carpeta se incluye la documentación académica y técnica correspondiente al desarrollo del brazo robótico Pick and Place de 4 grados de libertad (4 GDL).
 
-### 4.1. Memoria técnica
+### 4.1. Memoria técnica de la Unidad II (artículo)
+
+Artículo sobre el robot construido en la segunda unidad: el EEZYbotARM MK1 con ESP8266, PCA9685 y ADS1115, su firmware con límites de seguridad, el banco de pruebas, la cinemática y el control PID externo de la base, el brazo y el antebrazo, con los ensayos en simulación y en el robot real.
+
+📄 [Visualizar memoria técnica de la Unidad II](./U2_Memoria_Tecnica_EEZYbotARM_PID.pdf)
+
+### 4.2. Memoria técnica de la Unidad I
 
 Documento que presenta los fundamentos teóricos, el diseño, la metodología, la implementación y los resultados obtenidos durante el desarrollo del proyecto en la primera unidad del curso.
 
-📄 [Visualizar memoria técnica](./Memoria_Tecnica_PickPlace_4GDL.pdf)
+📄 [Visualizar memoria técnica de la Unidad I](./U1_Memoria_Tecnica_PickPlace_4GDL.pdf)
 
-### 4.2. Póster de exposición
+### 4.3. Póster de exposición
 
 Material gráfico utilizado durante la exposición del proyecto, que resume los objetivos, los materiales, la metodología, el funcionamiento y los resultados obtenidos realizados en la segunda unidad del curso.
 
-📊 [Visualizar póster de exposición](./POSTER_EXPOSICION.pdf)
+📊 [Visualizar póster de exposición](./POSTER_EXPOSICiON.pdf)

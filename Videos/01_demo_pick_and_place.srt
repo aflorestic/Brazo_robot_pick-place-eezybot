@@ -1,0 +1,212 @@
+1
+00:00:04,800 --> 00:00:09,600
+A continuación les presentamos nuestro proyecto: un robot pick and place,
+
+2
+00:00:09,600 --> 00:00:12,530
+es decir, un brazo que recoge objetos en un lugar y los traslada a otro.
+
+3
+00:00:13,410 --> 00:00:18,540
+A la izquierda está la interfaz web que desarrollamos para controlarlo, y a la derecha, el robot real.
+
+4
+00:00:19,490 --> 00:00:24,740
+Al conectarlo, los motores arrancan sueltos por seguridad; al presionar «Reactivar» se activan.
+
+5
+00:00:25,180 --> 00:00:29,740
+Desde aquí podemos mover la base, el brazo y el antebrazo,
+
+6
+00:00:30,700 --> 00:00:32,530
+y abrir y cerrar la pinza.
+
+7
+00:00:33,160 --> 00:00:35,790
+Arriba también vemos el voltaje de los sensores de cada motor
+
+8
+00:00:36,300 --> 00:00:39,430
+y una gráfica con su posición en los últimos 30 segundos.
+
+9
+00:00:41,350 --> 00:00:43,170
+Esta es la página del controlador PID.
+
+10
+00:00:43,690 --> 00:00:48,100
+Los servomotores no avisan dónde quedaron, así que leemos el sensor que tiene cada uno dentro:
+
+11
+00:00:48,100 --> 00:00:51,950
+un potenciómetro, para conocer su posición real.
+
+12
+00:00:53,700 --> 00:00:57,840
+Para cada articulación vemos la referencia, que es el ángulo que pedimos,
+
+13
+00:00:58,410 --> 00:01:00,460
+el ángulo medido y el error entre los dos.
+
+14
+00:01:03,202 --> 00:01:07,372
+Como el sensor entrega voltaje y no grados, primero lo calibramos.
+
+15
+00:01:07,832 --> 00:01:13,172
+Con la calibración automática, el robot recorre la articulación de un extremo a otro,
+
+16
+00:01:13,672 --> 00:01:18,612
+anota el voltaje de cada ángulo y traza una recta que convierte el voltaje en grados.
+
+17
+00:01:19,892 --> 00:01:22,752
+Este proceso se repite para el brazo y el antebrazo.
+
+18
+00:01:31,980 --> 00:01:35,800
+En la página de calibración definimos los límites de cada articulación:
+
+19
+00:01:36,340 --> 00:01:39,240
+el mínimo, la posición de reposo y el máximo.
+
+20
+00:01:43,000 --> 00:01:48,680
+Ahora le enseñamos al robot qué tiene que hacer: el traslado automático
+
+21
+00:01:48,680 --> 00:01:54,100
+que va a realizar y que se podrá ver en el video.
+
+22
+00:01:56,170 --> 00:01:59,410
+Con los diales llevamos la pinza hacia el objeto
+
+23
+00:02:00,060 --> 00:02:04,350
+y guardamos ese lugar: el punto A, que es el punto de recogida.
+
+24
+00:02:05,500 --> 00:02:09,660
+Cerramos la pinza para tomar el objeto y lo llevamos hacia el recipiente.
+
+25
+00:02:14,560 --> 00:02:18,280
+Como se ve en pantalla, aquí ajustamos la posición o el ángulo
+
+26
+00:02:18,280 --> 00:02:22,490
+con el que queremos que se aproxime el robot al iniciar.
+
+27
+00:02:33,205 --> 00:02:35,695
+Una vez obtenido el punto deseado, lo guardamos.
+
+28
+00:02:36,155 --> 00:02:40,735
+Después capturamos también el punto B,
+
+29
+00:02:40,735 --> 00:02:44,805
+el punto en el que el robot va a dejar el objeto.
+
+30
+00:02:46,395 --> 00:02:48,005
+Y guardamos ese punto.
+
+31
+00:02:51,172 --> 00:02:56,013
+El programa guarda los ángulos de la base, el brazo y el antebrazo.
+
+32
+00:02:58,930 --> 00:03:01,860
+Con los puntos guardados, iniciamos el modo automático.
+
+33
+00:03:02,300 --> 00:03:04,980
+Ahora el robot trabaja solo.
+
+34
+00:03:04,980 --> 00:03:08,850
+En cada ciclo va sobre la pieza en el punto A, baja y cierra la pinza para recogerla,
+
+35
+00:03:09,300 --> 00:03:14,430
+sube con ella y la lleva hacia el punto B.
+
+36
+00:03:14,850 --> 00:03:18,500
+Abre la pinza para dejarla y vuelve al punto A.
+
+37
+00:03:21,990 --> 00:03:28,660
+Además, abajo en la interfaz se muestra en qué parte del ciclo está:
+
+38
+00:03:29,110 --> 00:03:35,180
+bajando en A, recogiendo, subiendo con la pieza…
+
+39
+00:03:35,780 --> 00:03:38,440
+Mientras tanto, nosotros reponemos la pieza:
+
+40
+00:03:39,200 --> 00:03:42,250
+la volvemos a poner en el punto A para el siguiente ciclo.
+
+41
+00:03:44,830 --> 00:03:49,010
+En cualquier momento se puede detener con el botón «Detener»
+
+42
+00:03:49,010 --> 00:03:52,670
+o con el botón rojo de paro.
+
+43
+00:03:58,958 --> 00:04:05,458
+La interfaz también tiene una vista 3D del robot, que se mueve igual que el robot real.
+
+44
+00:04:08,768 --> 00:04:12,468
+Ahora vamos a probar el segundo modo: ida y vuelta.
+
+45
+00:04:12,998 --> 00:04:17,108
+Volvemos a guiar el robot con los diales y guardamos un nuevo punto A,
+
+46
+00:04:20,418 --> 00:04:24,148
+en este caso, con el objeto amarillo,
+
+47
+00:04:25,108 --> 00:04:27,038
+y lo llevamos a un nuevo punto B.
+
+48
+00:04:34,530 --> 00:04:40,450
+Iniciamos el modo automático: el robot va sobre A, recoge la pieza, la lleva a B y la deja.
+
+49
+00:04:43,260 --> 00:04:47,440
+En el siguiente ciclo hace el camino contrario: la devuelve al punto A.
+
+50
+00:04:51,048 --> 00:04:59,008
+Como se aprecia, el robot cumple la función que se requería.
+
+51
+00:04:59,428 --> 00:05:07,388
+En la gráfica también se ve cómo se repite el movimiento de cada motor, ciclo tras ciclo.
+
+52
+00:05:08,558 --> 00:05:11,648
+Eso demuestra que el robot vuelve a las mismas posiciones cada vez.
+
+53
+00:05:11,648 --> 00:05:13,248
+Gracias.
+

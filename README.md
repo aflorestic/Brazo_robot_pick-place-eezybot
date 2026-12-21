@@ -2,33 +2,46 @@
 
 Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZmo, CC BY-NC) con banco de pruebas, PID externo con potenciómetros leídos por un ADS1115, simulación en Webots y modelos 3D.
 
-[Interfaz web del banco de pruebas, página Control: maqueta 3D del brazo, diales, telemetría, ir a un punto y pick & place automático](sistema_interfaz_eezybot/capturas/interfaz_control.jpg)
+<table>
+  <tr>
+    <th>Video demostrativo</th>
+    <th>Interfaz del banco de pruebas</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="Videos/01_demo_pick_and_place.mp4"><img src="Videos/miniatura_demo.jpg" alt="Video del robot real haciendo pick and place, controlado desde la interfaz web"></a></td>
+    <td width="50%"><img src="sistema_interfaz_eezybot/capturas/interfaz_control.jpg" alt="Interfaz web del banco de pruebas, página Control: maqueta 3D del brazo, diales, telemetría, ir a un punto y pick & place automático"></td>
+  </tr>
+  <tr>
+    <td>El robot real moviendo una pieza, controlado desde la interfaz (haz clic para verlo).</td>
+    <td>Página Control de la interfaz web, aquí conectada al robot simulado.</td>
+  </tr>
+</table>
 
-*Interfaz web del banco de pruebas (página Control), aquí conectada al robot simulado.*
-
-**Video demostrativo:** [video.mp4](video.mp4) · **Póster:** [poster_A0.pdf](poster_A0.pdf)
+**Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/POSTER_EXPOSICiON.pdf) · [instrucciones de ensamblaje](Docs/Instrucciones.md)
 
 ## Integrantes del proyecto
 
 - Alex Javier Flores Ticona
-- Samuel Pablo Aquima Ibañez
+- Pablo Samuel Aquima Ibañez
 - Breyan Yerson Huisa Condori
-- Alexis Sebastion Flores Ccalli
-- Diana Emily Espinoza Yufra
+- Alexis Sebastian Flores Ccalli
+- Diana Carolina Espinoza Yufra
 
 ## Contenido
 
 | Carpeta o archivo | Qué hay |
 |---|---|
-| [`banco_eezybot/`](sistema_interfaz_eezybot/) | Banco de pruebas: firmware (ESP8266 + PCA9685 + ADS1115), paquete Python `eezybot`, interfaz web, laboratorio de dinámica, configuración y tests. Ver su [README](sistema_interfaz_eezybot/README.md) e [INICIO_RAPIDO](sistema_interfaz_eezybot/INICIO_RAPIDO.md). |
+| [`stl_3d/`](stl_3d/) | STL originales, piezas reparadas, ensamblaje completo y medidas de las piezas. Los OBJ que usa la simulación están en `robot_webots/meshes/`. |
+| [`sistema_interfaz_eezybot/`](sistema_interfaz_eezybot/) | Sistema de pruebas con interfaz web: paquete Python `eezybot`, interfaz React, simulador del robot, laboratorio de dinámica, configuración y tests. Ver su [README](sistema_interfaz_eezybot/README.md) e [INICIO_RAPIDO](sistema_interfaz_eezybot/INICIO_RAPIDO.md). |
+| [`Firmware/`](Firmware/) | Firmware del ESP8266 (PCA9685 + ADS1115): `eezybot_fw` (banco de pruebas y PID de las tres articulaciones) y `lab_dinamica` (laboratorio de dinámica). |
+| [`Docs/`](Docs/) | [Instrucciones de ensamblaje](Docs/Instrucciones.md) (material y modificaciones), [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) (este robot y su PID), [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) (diseño y simulación de la primera unidad) y [póster](Docs/POSTER_EXPOSICiON.pdf). |
+| [`Videos/`](Videos/) | [Demo de pick and place](Videos/01_demo_pick_and_place.mp4) con subtítulos ([también en .srt](Videos/01_demo_pick_and_place.srt)) y [pick and place en la mesa](Videos/02_pick_and_place_en_mesa.mp4). |
 | [`robot_webots/`](robot_webots/) | Simulación en Webots (`worlds/eezybotarm.wbt`), controlador, scripts de MATLAB (DH, Jacobiano, trayectorias) y figuras de análisis. Ver su [README](robot_webots/README.md). |
-| [`stl_3d/`](STL_3D/) | STL originales, piezas reparadas, ensamblaje completo y medidas de las piezas. |
 | [`GUIA_ONSHAPE.md`](GUIA_ONSHAPE.md) | Guía del ensamblaje en Onshape. |
-| [`video.mp4`](video.mp4) · [`poster_A0.pdf`](poster_A0.pdf) | Video demostrativo y póster del proyecto. |
 
 ## Probarlo sin el robot
 
-1. **Banco de pruebas con el robot simulado:** en `banco_eezybot/`, doble clic en `instalar.command` (Mac) o
+1. **Banco de pruebas con el robot simulado:** en `sistema_interfaz_eezybot/`, doble clic en `instalar.command` (Mac) o
    `instalar.bat` (Windows) y después en `iniciar-simulador.command` o `iniciar-simulador.bat`. Se abre el navegador
    con el banco conectado a un robot simulado. Los pasos completos están en
    [INICIO_RAPIDO.md](sistema_interfaz_eezybot/INICIO_RAPIDO.md).
@@ -39,7 +52,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 
 ## Archivos grandes (Git LFS)
 
-Los STL, OBJ, 3MF, DOCX, PDF y MP4 van con **Git LFS** (ver `.gitattributes`). Instálalo antes de clonar:
+Los STL, OBJ, 3MF, DOCX y PDF van con **Git LFS** (los videos no) (ver `.gitattributes`). Instálalo antes de clonar:
 
 ```
 git lfs install
@@ -51,4 +64,4 @@ Si ya clonaste sin Git LFS, esos archivos quedan como textos de unos 130 bytes: 
 
 El diseño mecánico es de daGHIZmo ([Thingiverse 1015238](https://www.thingiverse.com/thing:1015238)), licencia
 CC BY-NC. Ver [LICENSE.txt](LICENSE.txt) y el texto original del autor en
-[stl_3d/thingiverse_original.txt](STL_3D/thingiverse_original.txt).
+[stl_3d/thingiverse_original.txt](stl_3d/thingiverse_original.txt).
