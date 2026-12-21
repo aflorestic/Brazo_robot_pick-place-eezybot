@@ -72,4 +72,4 @@ Documento que presenta los fundamentos teóricos, el diseño, la metodología, l
 
 Material gráfico utilizado durante la exposición del proyecto, que resume los objetivos, los materiales, la metodología, el funcionamiento y los resultados obtenidos realizados en la segunda unidad del curso.
 
-📊 [Visualizar póster de exposición](./POSTER_EXPOSICiON.pdf)
+📊 [Visualizar póster de exposición](./Poster_Exposicion.pdf)

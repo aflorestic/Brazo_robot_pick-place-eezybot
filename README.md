@@ -1,5 +1,15 @@
 # Robot Pick and Place · EEZYbotARM MK1
 
+<p>
+  <img alt="ESP8266" src="https://img.shields.io/badge/placa-ESP8266-1c2127?style=flat-square&logo=espressif&logoColor=white">
+  <img alt="Firmware C++" src="https://img.shields.io/badge/firmware-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/servidor-Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/interfaz-React-149ECA?style=flat-square&logo=react&logoColor=white">
+  <img alt="Webots" src="https://img.shields.io/badge/simulación-Webots-E2333B?style=flat-square">
+  <img alt="Control PID" src="https://img.shields.io/badge/control-PID%20externo-2A9D5C?style=flat-square">
+  <a href="LICENSE.txt"><img alt="Licencia CC BY-NC" src="https://img.shields.io/badge/licencia-CC%20BY--NC-lightgrey?style=flat-square"></a>
+</p>
+
 Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZmo, CC BY-NC) con banco de pruebas, PID externo con potenciómetros leídos por un ADS1115, simulación en Webots y modelos 3D.
 
 <table>
@@ -17,7 +27,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
   </tr>
 </table>
 
-**Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/POSTER_EXPOSICiON.pdf) · [instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md)
+**Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/Poster_Exposicion.pdf) · [instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md)
 
 ## Integrantes del proyecto
 
@@ -34,7 +44,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 | [`stl_3d/`](stl_3d/) | STL originales, piezas reparadas, ensamblaje completo y medidas de las piezas. Los OBJ que usa la simulación están en `robot_webots/meshes/`. |
 | [`sistema_interfaz_eezybot/`](sistema_interfaz_eezybot/) | Sistema de pruebas con interfaz web: paquete Python `eezybot`, interfaz React, simulador del robot, laboratorio de dinámica, configuración y tests. Ver su [README](sistema_interfaz_eezybot/README.md) e [INICIO_RAPIDO](sistema_interfaz_eezybot/INICIO_RAPIDO.md). |
 | [`Firmware/`](Firmware/) | Firmware del ESP8266 (PCA9685 + ADS1115): `eezybot_fw` (banco de pruebas y PID de las tres articulaciones) y `lab_dinamica` (laboratorio de dinámica). |
-| [`Docs/`](Docs/) | [Instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md) con diagrama de conexiones, [documentación del proyecto](Docs/Instrucciones.md) (material y modificaciones), [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) (este robot y su PID), [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) (diseño y simulación de la primera unidad) y [póster](Docs/POSTER_EXPOSICiON.pdf). |
+| [`Docs/`](Docs/) | [Instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md) con diagrama de conexiones, [documentación del proyecto](Docs/Instrucciones.md) (material y modificaciones), [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) (este robot y su PID), [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) (diseño y simulación de la primera unidad) y [póster](Docs/Poster_Exposicion.pdf). |
 | [`Videos/`](Videos/) | [Demo de pick and place](Videos/01_demo_pick_and_place.mp4) con subtítulos ([también en .srt](Videos/01_demo_pick_and_place.srt)) y [pick and place en la mesa](Videos/02_pick_and_place_en_mesa.mp4). |
 | [`robot_webots/`](robot_webots/) | Simulación en Webots (`worlds/eezybotarm.wbt`), controlador, scripts de MATLAB (DH, Jacobiano, trayectorias) y figuras de análisis. Ver su [README](robot_webots/README.md). |
 | [`GUIA_ONSHAPE.md`](GUIA_ONSHAPE.md) | Guía del ensamblaje en Onshape. |
@@ -44,7 +54,7 @@ Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZ
 ### Arquitectura
 
 <p align="center">
-  <img src="Docs/imagenes/arquitectura.png" alt="Arquitectura del sistema: PC con interfaz web, NodeMCU ESP8266, PCA9685, ADS1115 y 4 servos" width="650">
+  <img src="Docs/imagenes/arquitectura.png" alt="Arquitectura del sistema: computadora con la interfaz web, NodeMCU ESP8266, PCA9685, ADS1115 y los cuatro servos">
 </p>
 
 ### Materiales
