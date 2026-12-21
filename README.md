@@ -12,20 +12,15 @@
 
 Proyecto final de Robótica (ESIS 2026): brazo EEZYbotARM MK1 (diseño de daGHIZmo, CC BY-NC) con banco de pruebas, PID externo con potenciómetros leídos por un ADS1115, simulación en Webots y modelos 3D.
 
-<table>
-  <tr>
-    <th>Video demostrativo</th>
-    <th>Interfaz del banco de pruebas</th>
-  </tr>
-  <tr>
-    <td width="50%"><a href="Videos/01_demo_pick_and_place.mp4"><img src="Videos/miniatura_demo.jpg" alt="Video del robot real haciendo pick and place, controlado desde la interfaz web"></a></td>
-    <td width="50%"><img src="sistema_interfaz_eezybot/capturas/interfaz_control.jpg" alt="Interfaz web del banco de pruebas, página Control: maqueta 3D del brazo, diales, telemetría, ir a un punto y pick & place automático"></td>
-  </tr>
-  <tr>
-    <td>El robot real moviendo una pieza, controlado desde la interfaz (haz clic para verlo).</td>
-    <td>Página Control de la interfaz web, aquí conectada al robot simulado.</td>
-  </tr>
-</table>
+https://github.com/user-attachments/assets/c604d40b-44cf-4909-a464-d91ba5b29b1e
+
+<p align="center"><sub>El robot real haciendo pick and place, controlado desde la interfaz web. Original en alta calidad y subtítulos en <a href="Videos/">Videos/</a>.</sub></p>
+
+<p align="center">
+  <img src="sistema_interfaz_eezybot/capturas/interfaz_control.jpg" alt="Interfaz web del banco de pruebas, página Control: maqueta 3D del brazo, diales, telemetría, ir a un punto y pick & place automático">
+</p>
+
+<p align="center"><sub>Página Control de la interfaz web, conectada al robot simulado.</sub></p>
 
 **Documentos:** [artículo de la U2](Docs/U2_Memoria_Tecnica_EEZYbotARM_PID.pdf) · [memoria técnica de la U1](Docs/U1_Memoria_Tecnica_PickPlace_4GDL.pdf) · [póster](Docs/Poster_Exposicion.pdf) · [instructivo de ensamblaje](Docs/Instructivo_ensamblaje.md)
 
